@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>五类资产分析 · 一期本地化部署排期方案 v2（1/6 交付版）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#F5F7FA;color:#1A2233;padding:28px 24px 48px;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto}
+h1{font-size:21px;font-weight:700;letter-spacing:.2px}
+.meta{color:#7B8494;font-size:12.5px;margin-top:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;background:#EAEFF7;color:#1A3C6D;margin-left:8px;vertical-align:2px;font-weight:600}
+h2{font-size:14px;font-weight:700;color:#1A3C6D;margin:26px 0 10px;padding-left:9px;border-left:3px solid #1A3C6D;line-height:1.2}
+h2 .n{color:#9AA5B5;font-weight:600;margin-right:6px}
+p{font-size:13px;color:#3A4557}
+.card{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(20,40,80,.06);margin-top:12px}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.sc{background:#fff;border-radius:9px;padding:11px 14px;box-shadow:0 1px 3px rgba(20,40,80,.06)}
+.sc .l{font-size:11.5px;color:#7B8494}
+.sc .v{font-size:19px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.sc .s{font-size:11px;color:#9AA5B5;margin-top:3px}
+.gantt{margin-top:6px;font-size:12px}
+.g-head{display:grid;grid-template-columns:186px 1fr;align-items:end;border-bottom:1px solid #E3E8EF;padding-bottom:6px}
+.g-cols{display:grid;grid-template-columns:repeat(16,1fr);color:#7B8494;font-size:10px;text-align:center}
+.g-cols span{border-left:1px dashed #EAEEF3;padding:2px 0}
+.g-cols span:first-child{border-left:none}
+.g-cols span.wk{border-left:1px solid #DCE3EC}
+.g-row{display:grid;grid-template-columns:186px 1fr;align-items:center;border-bottom:1px solid #F2F5F9}
+.g-row:hover{background:#FAFBFD}
+.g-label{font-size:12.5px;color:#33415C;padding:9px 10px 9px 0;display:flex;align-items:center;gap:6px}
+.g-label em{font-style:normal;font-size:10.5px;color:#9AA5B5}
+.g-track{position:relative;height:30px}
+.g-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr)}
+.g-grid i{border-left:1px dashed #EAEEF3}
+.g-grid i:first-child{border-left:none}
+.bar{position:absolute;top:7px;height:16px;border-radius:3px;color:#fff;font-size:10.5px;line-height:16px;
+  padding:0 7px;white-space:nowrap;overflow:hidden}
+.b-done{background:#1E7A45}
+.b-calc{background:#2F6DAF}
+.b-sys{background:#1A3C6D}
+.b-mile{background:#B7791F}
+.g-ms{display:grid;grid-template-columns:186px 1fr;align-items:center}
+.ms-track{position:relative;height:38px}
+.ms{position:absolute;top:2px;transform:translateX(-50%);font-size:10px;color:#B7791F;white-space:nowrap;line-height:1.2}
+.ms:nth-child(even){top:20px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#5C6577}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:600;color:#5C6577;text-align:left;padding:8px 10px;background:#F7F9FC;border-bottom:1px solid #E3E8EF;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #F2F5F9;color:#33415C;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.owner{display:inline-block;font-size:11px;padding:1px 7px;border-radius:3px;background:#EEF2F8;color:#2F4A72;white-space:nowrap}
+.owner.c{background:#FAF1E4;color:#8A5A14}
+.st-done{color:#1E7A45;font-weight:700}
+.st-hot{color:#A32D2D;font-weight:700}
+.st-todo{color:#7B8494}
+ul{list-style:none;margin-top:4px}
+li{font-size:13px;color:#3A4557;padding-left:16px;position:relative;margin-top:5px}
+li::before{content:"";position:absolute;left:3px;top:8px;width:5px;height:5px;border-radius:50%;background:#1A3C6D}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cut{background:#F7F9FC;border:1px solid #E3E8EF;border-radius:10px;padding:14px 18px;margin-top:12px}
+.cut p{color:#33415C;font-size:12.5px}
+.foot{margin-top:26px;border-top:1px solid #E3E8EF;padding-top:12px;color:#8A94A6;font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.note{font-size:11.5px;color:#8A94A6;margin-top:8px;line-height:1.7}
+@media print{
+  body{background:#fff;padding:0}
+  .card,.sc,.cut{box-shadow:none;border:1px solid #E3E8EF}
+  h2{page-break-after:avoid}
+  .g-row,.card{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>五类资产分析 · 一期本地化部署排期方案<span class="tag">v2 · 2027-01-06 交付</span></h1>
+  <div class="meta">渤银理财 · 投后分析平台｜编制 2026-12-14｜修订 2026-12-15（v2）｜计划周期 2026-12-15 → 2027-01-06（16 个工作日，跨元旦）｜投入 4 人（计算 2 · 系统 2）</div>
+
+  <div class="sum">
+    <div class="sc"><div class="l">一期周期</div><div class="v">16 <span style="font-size:13px">工作日</span></div><div class="s">12/15 – 1/6</div></div>
+    <div class="sc"><div class="l">资产类别</div><div class="v">5 类</div><div class="s">权益 / 黄金 / 可转债 / REITs / 债券</div></div>
+    <div class="sc"><div class="l">已完成</div><div class="v" style="color:#1E7A45">1 类</div><div class="s">权益类（口径以此为准）</div></div>
+    <div class="sc"><div class="l">待计算</div><div class="v" style="color:#C0392B">4 类</div><div class="s">1 月 4 日全部完成</div></div>
+    <div class="sc"><div class="l">关键节点</div><div class="v">9 个</div><div class="s">M1–M9 · 终点 1/6 验收</div></div>
+  </div>
+
+  <h2><span class="n">一</span>目标与一期范围</h2>
+  <div class="card">
+    <p><b>一期目标</b>：<b>2027 年 1 月 6 日</b>前完成——五类资产计算全部交付（权益类已完成），小程序完成开发并<b>部署到客户本地电脑</b>，业务人员自行上传<b>估值表</b>与<b>交易流水</b>，五类资产以 5 个页面在系统内呈现，验收通过。元旦假期 1/1–1/3 不计入工期。</p>
+    <div style="margin-top:12px">
+      <p style="font-weight:700;color:#1A3C6D;font-size:12.5px">本期交付</p>
+      <ul>
+        <li>五类资产统一指标清单：区间收益、年化、波动、最大回撤、逐月绝对收益、主基准对照、持仓明细</li>
+        <li>估值表 / 交易流水上传（固定模板）与基础校验、解析入库（<b>已完成</b>）</li>
+        <li>小程序内嵌 5 类资产页面，可切换</li>
+        <li>本地离线部署包、数据备份</li>
+        <li>口径说明书 + 运维手册 + 0.5 天操作培训</li>
+      </ul>
+    </div>
+    <div style="margin-top:14px;border-top:1px dashed #E3E8EF;padding-top:12px">
+      <p style="font-weight:700;color:#1A3C6D;font-size:12.5px">部署形态与局限（请客户知悉）</p>
+      <ul>
+        <li>形态：安装于客户指定的<b>一台电脑</b>（单机运行），数据与计算全部在本机，不出内网、不依赖外部服务</li>
+        <li>性能：并发与计算速度受本机配置限制，建议 i5 / 8G 内存以上、可用磁盘 ≥ 20G</li>
+        <li>访问：仅本机使用，不支持多机共享、远程访问与移动端</li>
+        <li>可靠性：依赖本机数据目录与备份介质，机器故障需从备份恢复；版本升级由我方提供安装包、客户侧执行</li>
+        <li>责任边界：机器、操作系统与备份介质由客户提供并保管；我方负责安装、调试、培训与问题响应</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">二</span>总体排期（16 个工作日 · 双线并行）</h2>
+  <div class="card gantt">    <div class="g-head">
+      <div></div>
+      <div class="g-cols">
+        <span>12/15</span><span>12/16</span><span>12/17</span><span>12/18</span>
+        <span class="wk">12/21</span><span>12/22</span><span>12/23</span><span>12/24</span><span>12/25</span>
+        <span class="wk">12/28</span><span>12/29</span><span>12/30</span><span>12/31</span>
+        <span class="wk">1/4</span><span>1/5</span><span>1/6</span>
+      </div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">数据与口径确认 <em>3 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-calc" style="left:0%;width:18.75%">口径 · 模板 · 债券体检</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">权益类资产分析 <em>已交付</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar" style="left:0%;width:100%;background:#F1F8F3;color:#1E7A45;border:1px solid #D3E7D9">已于 12/14 前交付 · 作用口径基准 · 不占本期工期</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">可转债类资产分析 <em>5 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-calc" style="left:0%;width:31.25%">可转债 ETF · 复用权益口径 / 版式</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">黄金类资产分析 <em>5 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-calc" style="left:18.75%;width:31.25%">黄金 ETF / 场外联接</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">REITs 类资产分析 <em>5 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-calc" style="left:31.25%;width:31.25%">分红除权 · 扩募处理</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">债券类资产分析 <em>6 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-calc" style="left:50%;width:37.5%">直投债券（利息/摊余/兑付）+ 债券基金</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">小程序与上传原型 <em>2 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:0%;width:12.5%">演示页定稿 · 冻结</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">上传解析接口前后端联调 <em>7 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:12.5%;width:43.75%">上传 / 校验 / 结果接口 · 前后端联调</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">小程序内嵌 5 类资产页面 <em>6 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:43.75%;width:37.5%">内嵌 · 可切换</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">环境预验证与离线安装包 <em>3 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:25%;width:18.75%">客户机器验环境 · 出包</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">本地正式部署 <em>3 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:75%;width:18.75%">现场安装 · 断网启动</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">试运行与数据核对 <em>4 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-sys" style="left:68.75%;width:25%">用客户真实数据重算核对</div></div>
+    </div>
+    <div class="g-row">
+      <div class="g-label">UAT 验收 + 培训 <em>2 天</em></div>
+      <div class="g-track"><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bar b-mile" style="left:87.5%;width:12.5%">培训 · 验收签署</div></div>
+    </div>
+    <div class="g-ms" style="border-top:1px solid #E3E8EF;margin-top:4px">
+      <div class="g-label" style="font-size:11.5px;color:#8A94A6">关键节点</div>
+      <div class="ms-track">
+        <div class="ms" style="left:18.75%;">◆M1 12/17</div>
+        <div class="ms" style="left:31.25%;">◆M2 12/21</div>
+        <div class="ms" style="left:50%;">◆M3 12/24</div>
+        <div class="ms" style="left:56.25%;">◆M4 12/25</div>
+        <div class="ms" style="left:62.5%;">◆M5 12/28</div>
+        <div class="ms" style="left:81.25%;">◆M6 12/31</div>
+        <div class="ms" style="left:87.5%;">◆M7 1/4</div>
+        <div class="ms" style="left:93.75%;">◆M8 1/5</div>
+        <div class="ms" style="left:100%;transform:translateX(-100%);top:2px;">◆M9 1/6</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#1E7A45"></i>已完成</span>
+      <span><i style="background:#2F6DAF"></i>五类资产计算</span>
+      <span><i style="background:#1A3C6D"></i>系统与部署</span>
+      <span><i style="background:#B7791F"></i>关键节点</span>
+      <span style="color:#9AA5B5">※ 周末（12/19–20、12/26–27、1/2–3）与元旦假期（1/1–1/3）不计入；1/6 为交付日；权益类期初已交付、不占本期工期</span>
+    </div>
+  </div>
+
+  <h2><span class="n">三</span>阶段任务明细</h2>
+  <div class="card" style="padding:6px 0 0">
+    <table>
+      <thead><tr><th style="width:152px">任务</th><th class="n" style="width:112px">起止</th><th style="width:72px">人力</th><th style="width:56px">负责</th><th>交付物 / 说明</th><th style="width:66px">状态</th></tr></thead>
+      <tbody>
+        <tr><td>数据与口径确认（含债券数据体检）</td><td class="n">12/15 – 12/17</td><td>计算 A+B</td><td><span class="owner">我方</span></td>
+          <td>口径沿用权益类已确认口径（Modified Dietz、日频现金流加权、费前/费后、场内场外合并）；<b>12/15 当天同步做债券数据体检</b>（应计利息字段、直投债券持仓、缺失比例），12/17 口径确认单与债券类去留结论一并定稿</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>权益类资产分析</td><td class="n">已完成</td><td>—</td><td><span class="owner">我方</span></td>
+          <td>256 只底层资产、213 个交易日全量计算完毕；其余四类的口径与页面结构以此为准</td><td><span class="st-done">已完成</span></td></tr>
+        <tr><td>可转债类资产分析</td><td class="n">12/15 – 12/21</td><td>计算 A</td><td><span class="owner">我方</span></td>
+          <td>可转债 ETF 为主，复用权益口径与页面结构，处理 T+0 与折溢价；<b>优先开工，最快验证“五类同构”版式</b></td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>黄金类资产分析</td><td class="n">12/18 – 12/24</td><td>计算 B</td><td><span class="owner">我方</span></td>
+          <td>黄金 ETF 与场外联接统一口径；黄金股按权益口径剔除；交付脚本 + 核对报告</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>REITs 类资产分析</td><td class="n">12/22 – 12/28</td><td>计算 A</td><td><span class="owner">我方</span></td>
+          <td>分红除权、扩募摊薄、场内估值日差异；无天然基准时仅出绝对收益</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>债券类资产分析</td><td class="n">12/25 – 1/4</td><td>计算 B</td><td><span class="owner">我方</span></td>
+          <td>直投债券（利息计提 + 价差 + 到期兑付，剔除申赎）与债券基金（净值法）；应计利息字段缺失时按票面估算并标注；<b>去留以 12/17 体检结论为准</b></td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>小程序与上传原型</td><td class="n">12/15 – 12/16</td><td>系统 A</td><td><span class="owner">我方</span></td>
+          <td>以 12/14 演示页为基线定稿页面结构与上传交互，2 天冻结，不再变更</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>估值表 / 流水上传解析</td><td class="n">已完成</td><td>系统 B</td><td><span class="owner">我方</span></td>
+          <td>固定模板 xlsx/csv 上传、必填校验、解析入库、失败明细下载<b>已完成</b>；剩余为小程序接口前后端联调（见下一行）</td><td><span class="st-done">已完成</span></td></tr>
+        <tr><td>上传解析接口前后端联调</td><td class="n">12/17 – 12/25</td><td>系统 A+B</td><td><span class="owner">我方</span></td>
+          <td>小程序侧接入上传、校验结果、失败明细、解析结果接口，前后端联调通过（M4 走查）</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>小程序内嵌 5 类资产页面</td><td class="n">12/24 – 12/31</td><td>系统 A</td><td><span class="owner">我方</span></td>
+          <td>5 个资产页面在小程序内可切换；复用已完成页面与计算逻辑，<b>12/31 前开发冻结</b></td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>环境预验证与离线安装包</td><td class="n">12/21 – 12/23</td><td>系统 B</td><td><span class="owner">我方</span></td>
+          <td>客户机器上验证免外网安装、断网启动、重启自恢复、杀软 / 白名单；12/24 前输出离线安装包</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>本地正式部署</td><td class="n">12/31 – 1/5</td><td>系统 B</td><td><span class="owner">我方</span></td>
+          <td>现场安装、数据目录与备份策略、卸载与回滚说明</td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>试运行与数据核对</td><td class="n">12/30 – 1/5</td><td>系统 B+计算线</td><td><span class="owner">双方</span></td>
+          <td>用客户真实数据重算，逐项与手工 / 旧报表核对；<b>阈值：累计收益差 ≤5bp、波动 / 回撤差 ≤0.1 个百分点、每类抽样 ≥10 只</b></td><td><span class="st-todo">待启动</span></td></tr>
+        <tr><td>UAT 验收 + 培训</td><td class="n">1/5 – 1/6</td><td>系统 A</td><td><span class="owner c">客户</span></td>
+          <td>1/5 下午培训（0.5 天）+ 预验收走查；1/6 验收签署、资料移交</td><td><span class="st-todo">待启动</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="padding:10px 18px 12px">人力口径：14 项任务合计约 <b>50 人天 ÷ 4 人（计算 2 · 系统 2）＝ 人均 12.5 天</b>，留约 3.5 天 / 人缓冲；上传解析已完成、权益类已交付，均不占本期人天；计算线 12/30 后空闲，支援试运行核对。</div>
+  </div>
+
+  <h2><span class="n">四</span>关键节点与确认事项</h2>
+  <div class="card" style="padding:6px 0 0">
+    <table>
+      <thead><tr><th style="width:50px">编号</th><th style="width:96px">日期</th><th>关键节点</th><th style="width:168px">客户需确认</th></tr></thead>
+      <tbody>
+        <tr><td>M1</td><td class="n">12/17</td><td>口径与数据模板确认 + 债券数据体检结论（债券类去留一并决策）</td><td>口径确认单</td></tr>
+        <tr><td>M2</td><td class="n">12/21</td><td>可转债类资产计算完成</td><td>抽样复核</td></tr>
+        <tr><td>M3</td><td class="n">12/24</td><td>黄金类计算完成 + 客户机器环境预验证通过</td><td>抽样复核 3 只 / 机器就绪</td></tr>
+        <tr><td>M4</td><td class="n">12/25</td><td>上传解析接口前后端联调通过</td><td>接口走查</td></tr>
+        <tr><td>M5</td><td class="n">12/28</td><td>REITs 类计算完成</td><td>抽样复核</td></tr>
+        <tr><td>M6</td><td class="n">12/31</td><td>小程序内嵌 5 类资产页面联调通过、开发冻结</td><td>页面走查</td></tr>
+        <tr><td>M7</td><td class="n">1/4</td><td>债券类计算完成——<b>五类资产全部覆盖</b></td><td>抽样复核</td></tr>
+        <tr><td>M8</td><td class="n">1/5</td><td>本地部署上线、试运行通过</td><td>环境配合</td></tr>
+        <tr><td>M9</td><td class="n">1/6</td><td>UAT 验收通过、培训完成、资料移交</td><td>签署验收单</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">五</span>双方分工</h2>
+  <div class="two">
+    <div class="card">
+      <p style="font-weight:700;color:#1A3C6D;font-size:12.5px">我方（实施方）· 4 人：计算 2 · 系统 2</p>
+      <ul>
+        <li>计算线（A / B 两人）与系统线（A 前端内嵌 / B 解析部署）并行推进，按日汇报进度</li>
+        <li>12/16 前冻结页面交互、12/17 前冻结数据模板；<b>12/31 前冻结全部开发内容</b></li>
+        <li>每日 17:30 同步当日进度与阻塞项，风险当天提级；变更 1 个工作日内回复影响</li>
+        <li>培训与资料移交：口径说明、运维手册、常见问题</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p style="font-weight:700;color:#8A5A14;font-size:12.5px">客户方（业务与 IT）</p>
+      <ul>
+        <li><b>12/15</b> 准备 32 只专户估值表与交易流水（<b>已提供</b>），并指定 1 名口径裁定人</li>
+        <li>12/17 前确认口径与模板</li>
+        <li><b>12/21 前</b>提供部署机器（Win10/11 x64）与管理员权限，确认是否需要同步报 IT 做杀软 / 终端管控白名单备案</li>
+        <li>12/30、1/5 两个窗口配合抽样复核，1/6 完成验收签署</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="n">六</span>数据需求</h2>
+  <div class="card" style="padding:6px 0 0">
+    <table>
+      <thead><tr><th style="width:130px">数据项</th><th style="width:220px">来源</th><th>内容 / 用途</th></tr></thead>
+      <tbody>
+        <tr><td>估值表 / 交易流水</td><td>客户提供（32 只专户，<b>已提供</b>）</td><td>2025-12-31 至 2026-11-20 逐日估值表 + 逐笔流水；字段：日期、专户、代码、名称、数量/面值、成本、市值、单位净值、应计利息；流水含方向、价格、金额、费用、分红</td></tr>
+        <tr><td>基金类型</td><td>汇成数据库 · Wind 类型</td><td>权益 / 黄金 / 可转债 / REITs / 债券五类归类判定，统一取 Wind 类型（含 Wind 二级分类）</td></tr>
+        <tr><td>基金分红公告</td><td>汇成 / 财汇数据</td><td>分红、除息识别；分红不改持仓成本，用于已实现收益拆解</td></tr>
+        <tr><td>份额折算</td><td>汇成 / 财汇数据</td><td>份额折算事件识别（份额与净值反向等比例、成本与市值不动、整数比例），用于折算前后净值衔接</td></tr>
+        <tr><td>基金标签</td><td>汇成自研标签体系</td><td>基金打标与分组展示</td></tr>
+        <tr><td>基准信息</td><td>汇成 / 财汇数据库</td><td>中证800、中证转债、创业板指、科创50、Au99.99 等基准日行情，用于主基准对照与超额、胜率计算</td></tr>
+      </tbody>
+    </table>
+    
+  </div>
+
+  <h2><span class="n">七</span>压缩策略与风险应对</h2>
+  <div class="cut">
+    <p><b>为在 1/6 前收口，本期采用以下裁剪与压缩策略（请一并确认）：</b></p>
+    <ul style="margin-top:6px">
+      <li><b>范围裁剪</b>：一期每类只交付核心指标——区间收益 / 年化 / 波动 / 最大回撤 / 逐月绝对收益 / 主基准对照 / 持仓明细；短期交易判断、投资风格、持仓结构特征、多基准对照移入二期</li>
+      <li><b>并行推进</b>：计算线（可转债→黄金→REITs→债券，两人错开 3 天接续）与系统线（原型→接口联调→内嵌→部署）同时开工</li>
+      <li><b>数据体检前置</b>：12/15–12/17 同步核债券数据（应计利息字段、直投债券持仓、缺失比例），12/17 出结论，不把最难的一类拖到节前才决定</li>
+      <li><b>部署前置</b>：客户 12/21 前给机器，12/21–12/24 完成环境预验证与安装包，12/31 只做现场正式安装</li>
+      <li><b>试运行压缩</b>：4 个工作日（12/30–1/5），按量化阈值抽样核对；<b>培训合并</b>：0.5 天并入 1/5 下午预验收</li>
+      <li><b>不做多轮返工</b>：页面 12/16、模板 12/17、开发 12/31 三个冻结点，之后新增需求走变更流程（见第八节）</li>
+    </ul>
+  </div>
+  <div class="card" style="padding:6px 0 0">
+    <table>
+      <thead><tr><th style="width:196px">风险</th><th style="width:56px">影响</th><th>应对措施</th></tr></thead>
+      <tbody>
+        <tr><td>债券类数据缺失较多，且涉及债券利息计提</td><td class="st-hot">高</td><td><b>12/17 体检后定去留</b>；保留则用估值表市值变动倒推区间收益、利息按票面估算并标注“估算 / 待补”，流水补齐后一键重算；数据不足以支撑则移入二期</td></tr>
+        <tr><td>口径争议（黄金股、转债基金、REITs 扩募）</td><td class="st-hot">高</td><td>12/17 前出《分类口径确认单》逐条勾选，当日裁定，过期按我方口径先行</td></tr>
+        <tr><td>部署机器 12/21 未就绪 / 客户终端管控拦截</td><td class="st-hot">高</td><td>机器与管理员权限 12/21 前到位，同时报 IT 做杀软 / 终端白名单备案；先在我方同配置机器验证免外网安装、断网启动、重启自恢复；12/31 仅做现场安装</td></tr>
+        <tr><td>离线环境无法在线更新基准与交易日历</td><td class="st-hot">中</td><td>基准序列与交易日历随版本升级打包，页面标注“基准截至日”；自动更新基准列入二期</td></tr>
+        <tr><td>元旦假期导致节奏断裂</td><td class="st-hot">中</td><td>12/31 前完成全部代码冻结（债券计算 1/4 仅剩出数、不改代码），节后 1/4–1/6 只做部署、核对与验收</td></tr>
+        <tr><td>末尾节点密集（1/5–1/6）</td><td class="st-hot">中</td><td>部署 12/31 已启动；1/5 下午培训 + 预验收，问题当日修；1/6 只做验收签署与移交</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>降级方案（若 12/17 体检判定债券数据不足，或 12/30 仍未就绪）</b>：1/6 先交付<b>权益类 + 可转债类 + 黄金类 + REITs 类 + 上传解析 + 本地部署</b>，债券类作为第二批（<b>1/15，周五</b>）补齐，其余交付内容与验收标准不变。债券类去留在 12/17 口径确认单上预先勾选；若 12/30 才触发，需客户当日 17:00 前书面确认。</div>
+  </div>
+
+  <h2><span class="n">八</span>变更管理：新增需求走变更流程，交付日期按评估结果调整</h2>
+  <div class="card">
+    <p><b>总原则</b>：冻结基线的范围与口径按节点推进；项目期内新增需求与口径调整，我方<b>随时响应、按优先级统筹资源承接</b>，<b>1 个工作日内给出影响评估与交付日期</b>。若变更影响部署与验收，该部分交付日期相应调整，未受影响的部分仍按 1/6 先行交付；影响范围较大的变更，经双方确认后纳入二期。</p>
+    <table style="margin-top:12px">
+      <thead><tr><th style="width:210px">变更类型</th><th style="width:190px">响应方式</th><th>对交付的影响</th></tr></thead>
+      <tbody>
+        <tr><td>口径微调（不涉及数据结构与页面）</td><td>2 个工作日内响应</td><td>不影响 1/6 交付节点</td></tr>
+        <tr><td>指标 / 页面调整（新增指标、更换基准等）</td><td>评估后承接，一般 2–5 个工作日</td><td>占用缓冲时间，节点原则上不变，试运行时间相应压缩；缓冲不足时按评估日期交付</td></tr>
+        <tr><td>新增功能或数据结构变更（新数据源、上传格式、新模块）</td><td>1 个工作日内给出评估与交付日期</td><td>按评估日期交付；若晚于 1/6，可顺延该部分或纳入二期，由双方确认</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">九</span>验收标准</h2>
+  <div class="card">
+    <ul>
+      <li><b>指标范围（一期统一清单）</b>：五类资产均含 区间收益率、年化收益、年化波动、最大回撤、逐月绝对收益、主基准对照、持仓明细（短期交易、投资风格、持仓结构特征不在本期）</li>
+      <li><b>口径一致（量化）</b>：指标可复现权益类已确认口径；抽样每类 ≥10 只或全量核对，<b>累计收益差 ≤5bp，波动 / 回撤差 ≤0.1 个百分点</b></li>
+      <li><b>数据闭环</b>：上传固定模板估值表与流水后，系统自动完成解析与重算并刷新全部页面；基准与交易日历随版本升级更新，页面标注“基准截至日”</li>
+      <li><b>页面可用</b>：小程序内 5 类资产页面可正常切换，数据与核对结果一致</li>
+      <li><b>本地可用</b>：客户机器断网状态下可启动、上传、计算；重启后服务与数据自动恢复</li>
+      <li><b>资料齐全</b>：口径说明书、运维手册、备份与升级说明各 1 份，培训完成并签到</li>
+    </ul>
+    <div class="note">当前状态提示：权益类为真实计算结果；黄金、可转债、REITs、债券四类页面现为<b>示例数据版式演示</b>（页面右上角已标注“示例数据”，数字与真实指标无关），正式数据在 M1 后按关键节点逐类替换为真实计算结果。</div>
+  </div>
+
+  <h2><span class="n">十</span>二期安排（待沟通）</h2>
+  <div class="card">
+    <p>二期范围、优先级与启动时间<b>待与客户进一步沟通后确定</b>。一期上线运行一段时间后，结合使用反馈与业务需要，再共同商定二期内容与排期。</p>
+  </div>
+
+  <div class="foot">
+    <span>渤银理财 · 五类资产分析本地化部署｜一期排期方案 v2（1/6 交付）</span>
+    <span>编制 2026-12-14｜修订 2026-12-15｜周期 2026-12-15 – 2027-01-06｜16 个工作日｜4 人</span>
+  </div>
+</div>
+</body>
+</html>

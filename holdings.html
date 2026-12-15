@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>渤银理财投后分析</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  font-size:14px;color:#303133;background:#f0f2f5;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+/* ============ 侧边栏 ============ */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;z-index:100;background:#fff;
+  border-right:1px solid #e8e8e8;display:flex;flex-direction:column;overflow:hidden;
+  transition:width .3s ease-in-out}
+.sidebar.collapsed{width:64px}
+.sidebar-logo{height:56px;display:flex;align-items:center;border-bottom:1px solid #f0f0f0;
+  flex-shrink:0;padding:0 12px}
+.logo-brand{height:44px;width:auto;object-fit:contain;object-position:left center;display:block}
+.logo-mark{width:34px;height:24px;object-fit:contain;display:none;flex-shrink:0}
+.sidebar.collapsed .logo-brand{display:none}
+.sidebar.collapsed .logo-mark{display:block}
+.sidebar.collapsed .sidebar-logo{justify-content:center;padding:0}
+.sidebar-menu{flex:1;overflow-y:auto;overflow-x:hidden;padding-top:4px}
+.menu-title{height:48px;display:flex;align-items:center;padding-left:20px;font-size:14px;
+  color:#333;cursor:pointer;user-select:none;transition:.2s}
+.menu-title .m-icon{width:16px;height:16px;color:#595959;margin-right:10px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center}
+.menu-title:hover{background:#f0f5ff;color:#003b8e}
+.menu-title:hover .m-icon{color:#003b8e}
+.menu-title .arrow{margin-left:auto;margin-right:16px;font-size:11px;color:#909399;
+  transition:transform .3s;line-height:1}
+.menu-group.collapsed-group .arrow{transform:rotate(-90deg)}
+.menu-children{overflow:hidden}
+.menu-group.collapsed-group .menu-children{display:none}
+.menu-item{display:flex;align-items:center;height:40px;line-height:40px;padding-left:50px;
+  font-size:14px;color:#333;cursor:pointer;white-space:nowrap;transition:.2s}
+.menu-item:hover:not(.active){background:#f0f5ff;color:#003b8e}
+.menu-item.active{background:#003b8e;color:#fff}
+.sidebar.collapsed .menu-title{padding-left:0;justify-content:center}
+.sidebar.collapsed .menu-title span.label,.sidebar.collapsed .menu-title .arrow,
+.sidebar.collapsed .menu-children{display:none}
+/* ============ 主区域 ============ */
+.main-area{flex:1;display:flex;flex-direction:column;min-width:0;margin-left:220px;
+  transition:margin-left .3s ease-in-out;height:100vh}
+.main-area.collapsed{margin-left:64px}
+.header{height:56px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;
+  align-items:center;justify-content:space-between;padding:0 24px 0 12px;flex-shrink:0}
+.header-left{display:flex;align-items:center;gap:8px}
+.collapse-btn{width:28px;height:28px;border:none;background:transparent;border-radius:4px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;color:#595959}
+.collapse-btn:hover{background:#f5f7fa}
+.breadcrumb{font-size:14px;color:#8c8c8c;display:flex;align-items:center;gap:8px}
+.breadcrumb .sep{color:#bfbfbf}
+.breadcrumb .current{color:#595959}
+.header-right{display:flex;align-items:center;gap:12px}
+.demo-tag{font-size:12px;line-height:18px;padding:2px 8px;border-radius:10px;
+  background:#fff7e6;border:1px solid #ffe7ba;color:#ad6800}
+.btn{height:32px;padding:0 15px;border-radius:4px;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:.2s;border:1px solid transparent}
+.btn-plain{border-color:#a8c3e0;background:#eef4fb;color:#003b8e}
+.btn-plain:hover{background:#003b8e;border-color:#003b8e;color:#fff}
+.btn-query{background:#003b8e;border-color:#003b8e;color:#fff;min-width:72px}
+.btn-query:hover{background:#002e6f;border-color:#002e6f}
+.btn-query.is-loading{opacity:.75;cursor:default}
+.content{flex:1;overflow-y:auto;padding:24px;background:#f0f2f5}
+/* ============ 页面 ============ */
+.position-page{display:flex;flex-direction:column;gap:16px;min-width:0}
+.filter-card{background:#fff;border-radius:8px;padding:16px 24px 4px;box-shadow:0 1px 2px #00000008}
+.filter-form{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.form-item{display:flex;align-items:center;margin-right:24px;margin-bottom:12px}
+.form-label{font-size:14px;color:#595959;font-weight:400;padding-right:8px;white-space:nowrap}
+.date-range-selects{display:flex;align-items:center;gap:8px}
+.range-sep{color:#8c8c8c;font-size:14px;line-height:32px}
+/* 汇总卡片 */
+.summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.summary-card{padding:20px 24px;min-height:100px;box-sizing:border-box;
+  background:linear-gradient(0deg,#EEF6FF 0%,#FFFFFF 100%);
+  box-shadow:0 3px 12px #00000014;border-radius:6px}
+.summary-card.highlight{background:linear-gradient(0deg,#FFF1E1 0%,#FFFFFF 100%);border-radius:8px}
+.card-label{display:flex;align-items:center;gap:4px;margin-bottom:16px;line-height:1.4;
+  font-size:12px;color:#000000a6}
+.card-tip{display:inline-flex;color:#00000059;cursor:pointer;position:relative}
+.card-tip svg{width:14px;height:14px;display:block}
+.card-tip .tip-content{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+  width:280px;background:#303133;color:#fff;font-size:13px;line-height:1.6;padding:8px 10px;
+  border-radius:4px;opacity:0;visibility:hidden;transition:.15s;z-index:30;text-align:left;font-weight:400}
+.card-tip .tip-content:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;
+  border:5px solid transparent;border-top-color:#303133}
+.card-tip:hover .tip-content{opacity:1;visibility:visible}
+.card-value{font-size:20px;font-weight:700;color:#1a1a1a;line-height:1.2}
+.card-value.up{color:#cf1322}
+.card-value.down{color:#389e0d}
+/* 明细表 */
+.table-card{background:#fff;border-radius:8px;padding:20px 24px 24px;box-shadow:0 1px 2px #00000008}
+.table-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:16px}
+.table-title{font-weight:500;font-size:16px;color:#000000d9;line-height:1.4;margin:0}
+.table-wrap{position:relative;overflow-x:auto;border-top:1px solid #ebeef5}
+table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1390px;table-layout:fixed}
+.etf-table th{background:#ECF3FA;color:#295995;font-size:13px;font-weight:500;
+  height:40px;padding:0 12px;text-align:left;border-bottom:1px solid #ebeef5;white-space:nowrap;
+  position:relative;user-select:none}
+.etf-table th.align-right{text-align:right}
+.etf-table th.sortable{cursor:pointer}
+.etf-table td{height:40px;padding:10px 12px;font-size:14px;color:#606266;
+  border-bottom:1px solid #ebeef5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etf-table td.align-right{text-align:right}
+.etf-table tbody tr:nth-child(even){background:#fafafa}
+.etf-table tbody tr:hover{background:#f5f7fa}
+.link-text{color:#1677ff;cursor:pointer}
+.pnl-up{color:#cf1322}
+.pnl-down{color:#389e0d}
+.empty-row td{text-align:center;color:#909399;height:120px;font-size:14px}
+.sort-caret{display:inline-flex;flex-direction:column;margin-left:4px;vertical-align:middle;gap:1px}
+.sort-caret i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  display:block}
+.sort-caret i.up{border-bottom:5px solid #c0c4cc}
+.sort-caret i.down{border-top:5px solid #c0c4cc}
+.sort-caret i.up.active{border-bottom-color:#003b8e}
+.sort-caret i.down.active{border-top-color:#003b8e}
+.loading-mask{position:absolute;inset:0;background:rgba(255,255,255,.9);z-index:5;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px}
+.loading-mask.show{display:flex}
+.spinner{width:24px;height:24px;border-radius:50%;border:2px solid #d9e4f2;
+  border-top-color:#003b8e;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:12px;color:#19549e}
+/* ============ 下拉选择器 ============ */
+.es-select{position:relative;font-size:14px}
+.es-select__wrapper{height:32px;border:1px solid #dcdfe6;border-radius:4px;background:#fff;
+  display:flex;align-items:center;padding:0 30px 0 12px;cursor:pointer;transition:border-color .2s;
+  position:relative;overflow:hidden}
+.es-select__wrapper:hover{border-color:#c0c4cc}
+.es-select.is-open .es-select__wrapper,.es-select__wrapper:focus{border-color:#003b8e;outline:none}
+.es-select__text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#606266;line-height:30px}
+.es-select__text.is-placeholder{color:#a8abb2}
+.es-select__icons{position:absolute;right:8px;top:0;height:100%;display:flex;align-items:center;gap:4px}
+.es-select__arrow{width:12px;height:12px;color:#a8abb2;transition:transform .3s}
+.es-select.is-open .es-select__arrow{transform:rotate(180deg)}
+.es-select__clear{display:none;width:14px;height:14px;color:#c0c4cc;font-size:12px;line-height:1;
+  align-items:center;justify-content:center;border-radius:50%}
+.es-select__clear:hover{color:#909399}
+.es-select.has-value:hover .es-select__clear{display:flex}
+.es-select.has-value:hover .es-select__arrow{display:none}
+.es-select__popper{position:absolute;left:0;top:36px;z-index:2001;min-width:100%;width:max-content;
+  max-width:min(460px,60vw);background:#fff;border:1px solid #e4e7ed;border-radius:4px;
+  box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;padding-bottom:4px}
+.es-select.is-open .es-select__popper{display:block}
+.es-select__search{padding:6px 10px;border-bottom:1px solid #f0f0f0}
+.es-select__search input{width:100%;height:24px;border:none;outline:none;font-size:13px;color:#303133}
+.es-select__list{max-height:240px;overflow-y:auto;margin:0;padding:4px 0;list-style:none}
+.es-select__option{padding:0 20px 0 12px;height:34px;line-height:34px;font-size:14px;color:#606266;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-select__option:hover{background:#f5f7fa}
+.es-select__option.selected{color:#003b8e;font-weight:600}
+.es-select__no-data{padding:12px;text-align:center;font-size:13px;color:#909399;display:none}
+.es-select__no-data.show{display:block}
+/* ============ 提示条 ============ */
+.toast-wrapper{position:fixed;top:20px;left:0;right:0;z-index:3000;display:flex;
+  flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.toast{background:#fff;border:1px solid #e4e7ed;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.1);
+  padding:10px 16px;font-size:14px;color:#606266;display:flex;align-items:center;gap:8px;
+  animation:toastIn .25s ease}
+.toast.warning{background:#fdf6ec;border-color:#faecd8;color:#e6a23c}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+/* ============ 占位页 ============ */
+.placeholder-card{background:#fff;border-radius:8px;box-shadow:0 1px 2px #00000008;
+  padding:80px 24px;text-align:center;color:#909399}
+.placeholder-card h3{margin:0 0 8px;font-size:16px;color:#303133;font-weight:500}
+.placeholder-card p{margin:0;font-size:13px;line-height:1.8}
+.hidden{display:none!important}
+@media (max-width:1200px){.summary-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.summary-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img class="logo-brand" src="data:image/png;base64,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" alt="渤银理财投后分析">
+    <img class="logo-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAXCAYAAAB50g0VAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAKKADAAQAAAABAAAAFwAAAABZl0n7AAADr0lEQVRIDcVWXWxUVRD+5uzdllLbBo3aJykqNaEt8qBiHwy7RVmzD1Rqlwci4YUHNWmC/SEmJrKJmBj7k1QbQhoTCMYQwScCVqB/xggYYkJKS0iFwJOpTaMlzba03XuP38He9q7ttrvpsp1kcubMmTvznTlz5lzBY6a6n8pe9ons0ZDtgC5juEJyHnmEfJ88JJBLtj3V9XX4zjTnCSQJsxQmkTMRX3HhrXKBKhHRttJ69J/c2MDJ4P2H3s8PXSyrJahPqNvm1SeX5U9uoL49NPi91yZlgCYTSh4FDNNBvtcJ5Vlo6YLojnjcHrb8vpPQCPzPJrWp6Or2XUPnXGPLFZKNH14oK/Zbcozre5LZUO8nuN0cd1uWb5rgbMoDGhgV6FFAxrVGjlLIdbTkUfc817eQ15ETSGuppiI1gHWXt76uHKeFNXKHAY4QxBSDsYa0ObYq8vo574Mcexn4F9G4ceJ4ZGx8vPBFCEqhdDHtTSLIyoJ2ZriB0zl58T/2Hzyn89dPvMpS2c/1ANmc6A3yPCU94mgUaqxy68aO0MC9eWuP8MH5ig25foQnJwuudXZEnmFgAzhILic/6zFdTpwlpm7AOV29t+v3kk0jIceePua9LEkBLucVgagFKQhD5ACz8xZtC5a1T23xAc2O4qmJr3A2OuN+kh7AXc2bEPfVEdR7dPC06yTD4zAvXA366oeM39QAVn35AuuHLUNMrax4sTIAeAJK1aD7o+7lAb75RRFs/+fcxvsM6stA4HRcxKDwRnKAwbZ9vLWt9MhbuGZ0c/Fxmaw5VifrbO+awVoI/FtiBgNtr7BvneV6yYINJigP8Jjvsn+ZljNOjrEe49xEEeUirj3HtQrK5q11eyPFVVEcllO6kMGdLbXQ+hRdKgbv4vgjHLsfgdgtRKNOSqGiUYWfiyqh7Gpo9Q43sDml75Y00t/iUtO9/zJY1drILLxLYN9AZn5A98emJ62egi0hiDpMoKaJp0N8Ku2X0Hv4rqCq7TU4WqG/4Vo6HtKyDTZvh5Lj7G/miVyZBKfQ08BHgClb2TpDFub1UU80MuQRelz0k+CJYhPVFgIcNrrsAXQRBJrL2YTPc7rRVSWMGt+hr8G8VI+IFyLL1N80CPHx7xrXl4js8KIe9eqzD9BE7zn0F6ZkB382LnjB8DKdQX/jba9ubQAaBFfrpzCJCKUrc4AcFtxnc/L8kP0anA89J4TansSs/pWzm+htWPR6rV0GXaAX6//m0b7NVvepq/KO/wJNFQ1B4W9jjQAAAABJRU5ErkJggg==" alt="logo">
+  </div>
+  <nav class="sidebar-menu">
+    <div class="menu-group" data-group="analysis">
+      <div class="menu-title">
+        <span class="m-icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="1.6" y="2.4" width="12.8" height="11.2" rx="1.2"/><path d="M1.6 10.6l3.1-3.2 2.4 2.3 2.6-3.4 4.7 4.5"/><path d="M4.2 5.6h2.6"/></svg></span>
+        <span class="label">投后分析</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="menu-children">
+        <div class="menu-item active" data-page="position" data-crumb="持仓分析"><span>持仓分析</span></div>
+      </div>
+    </div>
+    <div class="menu-group" data-group="maintenance">
+      <div class="menu-title">
+        <span class="m-icon"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="1.6" y="2" width="12.8" height="12" rx="1.6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v1.4M8 12.6V14M2.6 8H4M12 8h1.4"/></svg></span>
+        <span class="label">数据维护</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="menu-children">
+        <div class="menu-item" data-page="upload" data-crumb="上传数据"><span>上传数据</span></div>
+        <div class="menu-item" data-page="spv" data-crumb="SPV管理"><span>SPV管理</span></div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div class="main-area" id="mainArea">
+  <header class="header">
+    <div class="header-left">
+      <button class="collapse-btn" id="collapseBtn" title="折叠菜单">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 5h14M3 10h9M3 15h14"/></svg>
+      </button>
+      <div class="breadcrumb">
+        <span>投后分析</span>
+        <span class="sep">/</span>
+        <span class="current" id="crumbCurrent">持仓分析</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="demo-tag" title="本页面为演示版本，页面内数据为示例数据，不代表真实业务数据">演示环境</span>
+      <button class="btn btn-plain" id="exportBtn"><span>导出数据</span></button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- 持仓分析 -->
+    <div class="position-page" id="pagePosition">
+      <div class="filter-card">
+        <div class="filter-form">
+          <div class="form-item">
+            <label class="form-label">当前SPV</label>
+            <div class="es-select" id="spvSelect" style="width:240px"></div>
+          </div>
+          <div class="form-item">
+            <label class="form-label">分析区间</label>
+            <div class="date-range-selects">
+              <div class="es-select" id="startSelect" style="width:150px"></div>
+              <span class="range-sep">至</span>
+              <div class="es-select" id="endSelect" style="width:150px"></div>
+            </div>
+          </div>
+          <div class="form-item">
+            <button class="btn btn-query" id="queryBtn"><span>查询</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-row" id="summaryRow"></div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3 class="table-title">基金收益明细</h3>
+          <div class="es-select" id="fundTypeSelect" style="width:140px"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="etf-table" id="etfTable">
+            <thead><tr id="tableHead"></tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div class="loading-mask" id="loadingMask">
+            <span class="spinner"></span>
+            <span class="loading-text">数据正在加载中，请稍后</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 占位页 -->
+    <div class="position-page hidden" id="pagePlaceholder">
+      <div class="placeholder-card">
+        <h3 id="phTitle">上传数据</h3>
+        <p>本演示文件聚焦「投后分析 / 持仓分析」页面，<br>其余菜单为系统导航占位，可点击左侧「持仓分析」返回。</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrapper" id="toastWrapper"></div>
+
+<script>
+/* ============================================================
+   演示数据（示例数据，非真实业务数据）
+   ============================================================ */
+const SPV_LIST = [
+  { code:'SPV21', name:'专户12', spvReturn:0.0268 },
+  { code:'SPV06', name:'专户18', spvReturn:0.0154 },
+  { code:'SPV19', name:'专户10', spvReturn:0.0098 },
+  { code:'SPV02', name:'专户04', spvReturn:-0.0073 },
+  { code:'SPV24', name:'专户27', spvReturn:0.0121 },
+  { code:'SPV08', name:'专户03', spvReturn:null },
+  { code:'SPV29', name:'专户11', spvReturn:null }
+];
+
+/* [代码, 名称, 类型, 期初市值, 期末市值, 期末数量, 持有收益, 买入收益, 卖出收益, 分红收益] */
+const POSITION_DATA = {
+  SPV21: [
+    ['510300','华泰柏瑞沪深300ETF','场内',58420000,61735600,15000000,3268400,152300,86200,0],
+    ['511990','华宝添益ETF','场内',32180000,31905200,319052,612500,42800,0,0],
+    ['159915','易方达创业板ETF','场内',24560000,22180400,9600000,-2412300,-68400,121900,0],
+    ['588000','华夏上证科创板50ETF','场内',18930000,21406800,20500000,2486700,96500,0,0],
+    ['512880','国泰中证全指证券公司ETF','场内',15720000,14268900,14800000,-1463700,-32100,87400,0],
+    ['518880','华安黄金ETF','场内',12340000,14872600,2300000,2538900,45600,-12300,0],
+    ['513100','国泰纳斯达克100ETF','场内',9860000,11270300,7800000,1392800,28700,0,0],
+    ['000001','华夏成长混合','场外',8420000,8915600,4200000,480600,22400,0,15600],
+    ['110011','易方达优质精选混合','场外',6180000,5742300,1850000,-437700,-18600,32800,0]
+  ],
+  SPV06: [
+    ['510500','南方中证500ETF','场内',41260000,45183700,7200000,3824600,118400,0,0],
+    ['512100','南方中证1000ETF','场内',28940000,26712500,11500000,-1986300,-54200,96700,0],
+    ['511990','华宝添益ETF','场内',22580000,22438900,224389,438900,31200,0,0],
+    ['515790','华泰柏瑞中证光伏产业ETF','场内',16320000,14905600,18400000,-1357800,-41600,78300,0],
+    ['513500','博时标普500ETF','场内',12150000,13624800,5600000,1436200,36700,0,0],
+    ['005827','易方达蓝筹精选混合','场外',9870000,9215400,3600000,-623100,-21400,0,28600],
+    ['003003','华夏现金增利货币A','场外',6540000,6589200,6589200,49200,0,0,0]
+  ],
+  SPV19: [
+    ['511990','华宝添益ETF','场内',52300000,51980500,519805,980500,62400,0,0],
+    ['510300','华泰柏瑞沪深300ETF','场内',31450000,33186900,7900000,1694200,58300,0,0],
+    ['000001','华夏成长混合','场外',12860000,13402700,6100000,521600,24800,0,18400],
+    ['511260','十年国债ETF','场内',9740000,10022300,92400,271300,8600,0,0],
+    ['513100','国泰纳斯达克100ETF','场内',8210000,9064500,6200000,832600,21900,0,0]
+  ],
+  SPV02: [
+    ['510300','华泰柏瑞沪深300ETF','场内',25860000,24102300,5800000,-1701500,-46800,82400,0],
+    ['159949','华安创业板50ETF','场内',18420000,15880600,12600000,-2468900,-71200,0,0],
+    ['511880','银华日利ETF','场内',15230000,15186400,151864,186400,12600,0,0],
+    ['512690','鹏华中证酒ETF','场内',11760000,9942800,13200000,-1764300,-38900,104600,0],
+    ['512480','国联安中证全指半导体ETF','场内',9850000,11268300,8400000,1398600,24900,0,0],
+    ['110022','易方达消费行业股票','场外',7320000,7884100,2400000,542300,18700,0,12800]
+  ],
+  SPV24: [
+    ['510880','华泰柏瑞红利ETF','场内',19600000,20974800,6600000,1304800,35200,0,0],
+    ['511990','华宝添益ETF','场内',13420000,13362900,133629,261300,18400,0,0],
+    ['159920','华夏恒生ETF','场内',11280000,12020600,9800000,705600,21600,0,0],
+    ['003003','华夏现金增利货币A','场外',6800000,6851900,6851900,51900,0,0,0]
+  ],
+  SPV08: [],
+  SPV29: []
+};
+
+const FUND_TYPES = [
+  { label:'全部类型', value:'ALL' },
+  { label:'ETF/LOF', value:'场内' },
+  { label:'场外基金', value:'场外' }
+];
+
+const TIPS = {
+  'SPV区间收益率':'SPV区间收益率根据所选分析区间起止日估值表中的累计净值计算，反映SPV整体净值变化。',
+  '基金区间收益金额（元）':'汇总区间内基金（ETF/LOF/场外基金）持仓、买入、卖出及分红产生的收益，仅反映基金持仓部分，不代表SPV整体收益。'
+};
+
+/* ============================================================
+   工具函数
+   ============================================================ */
+function fmtMoney(v, digits){
+  if(v===null||v===undefined||Number.isNaN(v)) return '-';
+  return Number(v).toLocaleString('zh-CN',{minimumFractionDigits:digits===undefined?2:digits,maximumFractionDigits:digits===undefined?2:digits});
+}
+function fmtPct(v){ return (v*100).toFixed(2)+'%'; }
+function pnlClass(v){ return v>0?'pnl-up':(v<0?'pnl-down':''); }
+function buildDates(start,end){
+  const out=[]; const s=new Date(start+'T00:00:00'); const e=new Date(end+'T00:00:00');
+  while(s<=e){
+    const y=s.getFullYear(),m=String(s.getMonth()+1).padStart(2,'0'),d=String(s.getDate()).padStart(2,'0');
+    out.push(y+'-'+m+'-'+d); s.setDate(s.getDate()+1);
+  }
+  return out;
+}
+const VALUATION_DATES = buildDates('2026-01-01','2026-11-20');
+
+function toast(message, type){
+  const wrap=document.getElementById('toastWrapper');
+  const el=document.createElement('div');
+  el.className='toast'+(type==='warning'?' warning':'');
+  el.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.8v4.4M8 11.4v.1"/></svg><span>'+message+'</span>';
+  wrap.appendChild(el);
+  setTimeout(function(){ el.style.transition='opacity .25s'; el.style.opacity='0'; setTimeout(function(){ el.remove(); },250); },2200);
+}
+
+/* ============================================================
+   下拉选择器组件
+   ============================================================ */
+function createSelect(root, options){
+  options=options||{};
+  root.innerHTML=
+    '<div class="es-select__wrapper" tabindex="0">'+
+      '<span class="es-select__text is-placeholder">'+(options.placeholder||'请选择')+'</span>'+
+      '<span class="es-select__icons">'+
+        '<span class="es-select__clear" title="清除">✕</span>'+
+        '<svg class="es-select__arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>'+
+      '</span>'+
+    '</div>'+
+    '<div class="es-select__popper">'+
+      (options.filterable?'<div class="es-select__search"><input type="text" placeholder="请输入关键词"></div>':'')+
+      '<ul class="es-select__list"></ul>'+
+      '<div class="es-select__no-data">无匹配数据</div>'+
+    '</div>';
+
+  const wrapper=root.querySelector('.es-select__wrapper');
+  const textEl=root.querySelector('.es-select__text');
+  const listEl=root.querySelector('.es-select__list');
+  const noDataEl=root.querySelector('.es-select__no-data');
+  const searchInput=root.querySelector('.es-select__search input');
+  const clearBtn=root.querySelector('.es-select__clear');
+
+  const state={ items:options.items||[], value:options.value||'', keyword:'', open:false,
+                placeholder:options.placeholder||'请选择', onChange:null };
+
+  function labelOf(value){
+    const hit=state.items.find(function(i){ return i.value===value; });
+    return hit?hit.label:'';
+  }
+  function renderText(){
+    const label=labelOf(state.value);
+    if(label){ textEl.textContent=label; textEl.classList.remove('is-placeholder'); root.classList.add('has-value'); }
+    else { textEl.textContent=state.placeholder; textEl.classList.add('is-placeholder'); root.classList.remove('has-value'); }
+  }
+  function renderList(){
+    const kw=state.keyword.trim().toLowerCase();
+    const items=state.items.filter(function(i){ return !kw || i.label.toLowerCase().indexOf(kw)>-1; });
+    listEl.innerHTML=items.map(function(i){
+      return '<li class="es-select__option'+(i.value===state.value?' selected':'')+'" data-value="'+i.value+'">'+i.label+'</li>';
+    }).join('');
+    noDataEl.classList.toggle('show', items.length===0);
+  }
+  function open(){
+    document.querySelectorAll('.es-select.is-open').forEach(function(el){ if(el!==root) el.dispatchEvent(new CustomEvent('es-close')); });
+    state.open=true; root.classList.add('is-open');
+    if(searchInput){ searchInput.value=''; state.keyword=''; setTimeout(function(){ searchInput.focus(); },10); }
+    renderList();
+  }
+  function close(){ state.open=false; root.classList.remove('is-open'); }
+  function setValue(v, silent){
+    state.value=v; renderText();
+    if(!silent && typeof state.onChange==='function') state.onChange(v);
+  }
+
+  wrapper.addEventListener('click', function(e){
+    if(e.target===clearBtn) return;
+    state.open?close():open();
+  });
+  clearBtn.addEventListener('click', function(e){
+    e.stopPropagation(); setValue(''); close();
+  });
+  if(searchInput){
+    searchInput.addEventListener('input', function(){ state.keyword=this.value; renderList(); });
+    searchInput.addEventListener('keydown', function(e){ if(e.key==='Escape'){ close(); } });
+  }
+  listEl.addEventListener('click', function(e){
+    const li=e.target.closest('.es-select__option');
+    if(!li) return;
+    setValue(li.getAttribute('data-value'));
+    close();
+  });
+  root.addEventListener('es-close', close);
+  document.addEventListener('click', function(e){ if(!root.contains(e.target)) close(); });
+
+  renderText();
+
+  return {
+    setItems:function(items){ state.items=items; renderText(); if(state.open) renderList(); },
+    setValue:setValue,
+    getValue:function(){ return state.value; },
+    onChange:function(fn){ state.onChange=fn; },
+    close:close
+  };
+}
+
+/* ============================================================
+   表格列定义
+   ============================================================ */
+const COLUMNS=[
+  { key:'code',      label:'证券代码',     width:110, align:'left',  sortable:false },
+  { key:'name',      label:'基金名称',     width:230, align:'left',  sortable:false },
+  { key:'beginMv',   label:'期初市值',     width:135, align:'right', sortable:true, fmt:'money' },
+  { key:'endMv',     label:'期末市值',     width:135, align:'right', sortable:true, fmt:'money' },
+  { key:'endQty',    label:'期末持有数量', width:135, align:'right', sortable:true, fmt:'qty' },
+  { key:'mvRatio',   label:'市值占比',     width:105, align:'right', sortable:true, fmt:'pct' },
+  { key:'holdPnl',   label:'持有收益',     width:125, align:'right', sortable:true, fmt:'money', pnl:true },
+  { key:'buyPnl',    label:'买入收益',     width:115, align:'right', sortable:true, fmt:'money', pnl:true },
+  { key:'sellPnl',   label:'卖出收益',     width:115, align:'right', sortable:true, fmt:'money', pnl:true },
+  { key:'divPnl',    label:'分红收益',     width:115, align:'right', sortable:true, fmt:'money', pnl:true },
+  { key:'periodPnl', label:'区间收益金额', width:150, align:'right', sortable:true, fmt:'money', pnl:true }
+];
+
+const state={ spvCode:'', startDate:'2026-01-01', endDate:'2026-11-20', fundType:'ALL', sortKey:'', sortOrder:'' };
+let rows=[];
+
+const spvSelect=createSelect(document.getElementById('spvSelect'),{
+  placeholder:'请选择SPV', filterable:true,
+  items:SPV_LIST.map(function(s){ return { label:s.name+' ('+s.code+')', value:s.code }; })
+});
+const startSelect=createSelect(document.getElementById('startSelect'),{
+  placeholder:'开始日期', filterable:true,
+  items:VALUATION_DATES.map(function(d){ return { label:d, value:d }; })
+});
+const endSelect=createSelect(document.getElementById('endSelect'),{
+  placeholder:'结束日期', filterable:true,
+  items:VALUATION_DATES.map(function(d){ return { label:d, value:d }; })
+});
+const fundTypeSelect=createSelect(document.getElementById('fundTypeSelect'),{
+  placeholder:'全部类型', filterable:false,
+  items:FUND_TYPES.map(function(t){ return { label:t.label, value:t.value }; })
+});
+
+/* 联动：开始日期不得晚于结束日期、结束日期不得早于开始日期 */
+function refreshDateOptions(){
+  const start=state.startDate, end=state.endDate;
+  startSelect.setItems(VALUATION_DATES.filter(function(d){ return !end || d<=end; }).map(function(d){ return { label:d, value:d }; }));
+  endSelect.setItems(VALUATION_DATES.filter(function(d){ return !start || d>=start; }).map(function(d){ return { label:d, value:d }; }));
+}
+
+function currentSpv(){
+  return SPV_LIST.find(function(s){ return s.code===state.spvCode; }) || null;
+}
+
+function periodRatio(){
+  const total=VALUATION_DATES.length;
+  const i1=VALUATION_DATES.indexOf(state.startDate), i2=VALUATION_DATES.indexOf(state.endDate);
+  if(i1<0 || i2<0 || i2<i1) return 1;
+  return (i2-i1+1)/total;
+}
+
+function buildRows(){
+  const spv=currentSpv();
+  const raw=(spv && POSITION_DATA[spv.code]) || [];
+  const k=periodRatio();
+  const items=raw.map(function(r){
+    const holdPnl=r[6]*k, buyPnl=r[7]*k, sellPnl=r[8]*k, divPnl=r[9]*k;
+    const flowAdj=r[4]-(r[3]+r[6]);
+    return {
+      code:r[0], name:r[1], type:r[2],
+      beginMv:r[3], endMv:r[3]+holdPnl+flowAdj, endQty:r[5],
+      holdPnl:holdPnl, buyPnl:buyPnl, sellPnl:sellPnl, divPnl:divPnl,
+      periodPnl:holdPnl+buyPnl+sellPnl+divPnl
+    };
+  });
+  const totalEnd=items.reduce(function(s,x){ return s+x.endMv; },0);
+  items.forEach(function(x){ x.mvRatio= totalEnd? x.endMv/totalEnd : 0; });
+  return items;
+}
+
+function applyFundType(list){
+  if(state.fundType==='ALL') return list.slice();
+  return list.filter(function(r){ return r.type===state.fundType; });
+}
+
+function sortRows(list){
+  if(!state.sortKey || !state.sortOrder) return list;
+  const key=state.sortKey, dir=state.sortOrder==='ascending'?1:-1;
+  return list.slice().sort(function(a,b){
+    const av=a[key], bv=b[key];
+    if(typeof av==='number' && typeof bv==='number') return (av-bv)*dir;
+    return String(av).localeCompare(String(bv),'zh-CN')*dir;
+  });
+}
+
+/* 汇总卡片 */
+function renderSummary(list){
+  const row=document.getElementById('summaryRow');
+  const spv=currentSpv();
+  const hasData=list.length>0;
+  const spvReturn=(spv && spv.spvReturn!==null && spv.spvReturn!==undefined)? spv.spvReturn*periodRatio() : null;
+
+  const cards=[
+    { label:'基金持仓数量（场内/场外）', tip:false,
+      value: hasData? list.length+'只' : '-', cls:'' },
+    { label:'SPV区间收益率', tip:true,
+      value: (hasData && spvReturn!==null && spvReturn!==undefined)? (spvReturn>0?'+':'')+fmtPct(spvReturn) : '-',
+      cls: (hasData && spvReturn)? (spvReturn>0?'up':(spvReturn<0?'down':'')) : '' },
+    { label:'基金区间收益金额（元）', tip:true,
+      value: hasData? fmtMoney(list.reduce(function(s,r){ return s+r.periodPnl; },0),2) : '-',
+      cls: hasData? pnlClass(list.reduce(function(s,r){ return s+r.periodPnl; },0)).replace('pnl-up','up').replace('pnl-down','down') : '' }
+  ];
+
+  row.innerHTML=cards.map(function(c){
+    const tip=c.tip? '<span class="card-tip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.6"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"/></svg><span class="tip-content">'+TIPS[c.label]+'</span></span>' : '';
+    return '<div class="summary-card"><div class="card-label"><span>'+c.label+'</span>'+tip+'</div>'+
+           '<div class="card-value '+c.cls+'">'+c.value+'</div></div>';
+  }).join('');
+}
+
+/* 表格 */
+function renderTable(list){
+  const head=document.getElementById('tableHead');
+  const body=document.getElementById('tableBody');
+
+  head.innerHTML=COLUMNS.map(function(c){
+    const cls=[c.align==='right'?'align-right':'', c.sortable?'sortable':''].filter(Boolean).join(' ');
+    const active=state.sortKey===c.key;
+    const carets=c.sortable? '<span class="sort-caret">'+
+        '<i class="up'+(active&&state.sortOrder==='ascending'?' active':'')+'"></i>'+
+        '<i class="down'+(active&&state.sortOrder==='descending'?' active':'')+'"></i></span>' : '';
+    return '<th class="'+cls+'" style="width:'+c.width+'px" data-key="'+c.key+'">'+c.label+carets+'</th>';
+  }).join('');
+
+  const totalWidth=COLUMNS.reduce(function(s,c){ return s+c.width; },0);
+  document.getElementById('etfTable').style.minWidth=totalWidth+'px';
+
+  if(list.length===0){
+    body.innerHTML='<tr class="empty-row"><td colspan="'+COLUMNS.length+'">暂无数据</td></tr>';
+    return;
+  }
+
+  body.innerHTML=list.map(function(r){
+    const cells=COLUMNS.map(function(c){
+      const value=r[c.key];
+      let text='', cls=c.align==='right'?'align-right':'';
+      if(c.fmt==='money') text=fmtMoney(value);
+      else if(c.fmt==='qty') text=fmtMoney(value,0);
+      else if(c.fmt==='pct') text=fmtPct(value);
+      else text=value;
+      if(c.key==='code') cls+=' link-text';
+      if(c.pnl) cls+=' '+pnlClass(value);
+      return '<td class="'+cls.trim()+'">'+text+'</td>';
+    }).join('');
+    return '<tr>'+cells+'</tr>';
+  }).join('');
+}
+
+function renderAll(){
+  const base=buildRows();
+  const filtered=applyFundType(base);
+  rows=sortRows(filtered);
+  renderSummary(filtered);
+  renderTable(rows);
+}
+
+/* 查询 */
+let queryTimer=null;
+function runQuery(){
+  const mask=document.getElementById('loadingMask');
+  const btn=document.getElementById('queryBtn');
+  btn.classList.add('is-loading');
+  mask.classList.add('show');
+  clearTimeout(queryTimer);
+  queryTimer=setTimeout(function(){
+    renderAll();
+    mask.classList.remove('show');
+    btn.classList.remove('is-loading');
+  },420);
+}
+
+/* 交互绑定 */
+spvSelect.onChange(function(code){
+  state.spvCode=code;
+  const spv=currentSpv();
+  if(spv){
+    state.startDate=VALUATION_DATES[0];
+    state.endDate=VALUATION_DATES[VALUATION_DATES.length-1];
+    startSelect.setValue(state.startDate,true);
+    endSelect.setValue(state.endDate,true);
+    refreshDateOptions();
+  }
+  state.sortKey=''; state.sortOrder='';
+  runQuery();
+});
+startSelect.onChange(function(v){
+  if(!v) return;
+  state.startDate=v;
+  if(state.endDate && state.startDate>state.endDate){ state.endDate=v; endSelect.setValue(v,true); }
+  refreshDateOptions();
+});
+endSelect.onChange(function(v){
+  if(!v) return;
+  state.endDate=v;
+  if(state.startDate && state.endDate<state.startDate){ state.startDate=v; startSelect.setValue(v,true); }
+  refreshDateOptions();
+});
+fundTypeSelect.onChange(function(v){
+  state.fundType=v;
+  state.sortKey=''; state.sortOrder='';
+  runQuery();
+});
+
+document.getElementById('queryBtn').addEventListener('click', function(){
+  if(!state.spvCode){ toast('请选择SPV','warning'); return; }
+  if(!state.startDate || !state.endDate){ toast('请选择分析区间','warning'); return; }
+  runQuery();
+});
+
+document.getElementById('tableHead').addEventListener('click', function(e){
+  const th=e.target.closest('th');
+  if(!th || !th.classList.contains('sortable')) return;
+  const key=th.getAttribute('data-key');
+  if(state.sortKey!==key){ state.sortKey=key; state.sortOrder='ascending'; }
+  else if(state.sortOrder==='ascending'){ state.sortOrder='descending'; }
+  else { state.sortKey=''; state.sortOrder=''; }
+  rows=sortRows(applyFundType(buildRows()));
+  renderTable(rows);
+});
+
+/* 导出 */
+document.getElementById('exportBtn').addEventListener('click', function(){
+  if(!rows.length){ toast('暂无可导出的数据','warning'); return; }
+  const header=COLUMNS.map(function(c){ return c.label; }).join(',');
+  const lines=rows.map(function(r){
+    return COLUMNS.map(function(c){
+      const v=r[c.key];
+      if(c.fmt==='money') return Number(v).toFixed(2);
+      if(c.fmt==='qty') return Number(v).toFixed(0);
+      if(c.fmt==='pct') return (v*100).toFixed(2)+'%';
+      return '"'+String(v).replace(/"/g,'""')+'"';
+    }).join(',');
+  });
+  const spv=currentSpv();
+  const csv='\ufeff'+[header].concat(lines).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='持仓数据_'+spv.code+'_'+state.startDate+'_'+state.endDate+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  toast('导出成功');
+});
+
+/* 菜单与折叠 */
+document.getElementById('collapseBtn').addEventListener('click', function(){
+  document.getElementById('sidebar').classList.toggle('collapsed');
+  document.getElementById('mainArea').classList.toggle('collapsed');
+});
+document.querySelectorAll('.menu-title').forEach(function(t){
+  t.addEventListener('click', function(){
+    t.parentElement.classList.toggle('collapsed-group');
+  });
+});
+document.querySelectorAll('.menu-item').forEach(function(item){
+  item.addEventListener('click', function(){
+    document.querySelectorAll('.menu-item').forEach(function(i){ i.classList.remove('active'); });
+    item.classList.add('active');
+    const page=item.getAttribute('data-page');
+    const crumb=item.getAttribute('data-crumb');
+    document.getElementById('crumbCurrent').textContent=crumb;
+    const isPosition=page==='position';
+    document.getElementById('pagePosition').classList.toggle('hidden',!isPosition);
+    document.getElementById('pagePlaceholder').classList.toggle('hidden',isPosition);
+    if(!isPosition) document.getElementById('phTitle').textContent=crumb;
+  });
+});
+
+/* 初始化 */
+state.spvCode=SPV_LIST[0].code;
+spvSelect.setValue(state.spvCode,true);
+startSelect.setValue(state.startDate,true);
+endSelect.setValue(state.endDate,true);
+fundTypeSelect.setValue(state.fundType,true);
+refreshDateOptions();
+renderAll();
+</script>
+</body>
+</html>
