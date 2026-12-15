@@ -71,6 +71,11 @@ button{font-family:inherit}
 .content{flex:1;overflow-y:auto;padding:24px;background:#f0f2f5}
 /* ============ 页面 ============ */
 .position-page{display:flex;flex-direction:column;gap:16px;min-width:0}
+[data-export-page]{min-width:124px;justify-content:center;white-space:nowrap;flex-shrink:0}
+.fa5 .analysis-section-head{align-items:center}
+.analysis-section-head [data-export-page], #pagePosition [data-export-page]{margin-left:auto}
+#pagePosition .table-header{flex-wrap:wrap}
+#pagePosition [data-export-page]{order:1}
 .filter-card{background:#fff;border-radius:8px;padding:16px 24px 4px;box-shadow:0 1px 2px #00000008}
 .filter-form{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
 .form-item{display:flex;align-items:center;margin-right:24px;margin-bottom:12px}
@@ -310,7 +315,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 @media (max-width:820px){.summary-row{grid-template-columns:1fr}}
 /*__FA5_CSS_START__*/
 .fa5 *{box-sizing:border-box;margin:0;padding:0}
-.fa5 .wrap{max-width:1040px;margin:0 auto}
+.fa5 .wrap{width:100%;margin:0 auto}
 .fa5 h1{font-size:20px;font-weight:700;letter-spacing:.3px}
 .fa5 .sub{color:#7B8494;font-size:12.5px;margin-top:6px;line-height:1.7}
 .fa5 .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
@@ -488,7 +493,6 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     <div class="header-right">
       <span class="demo-tag" title="本页面为演示版本，页面内数据为示例数据，不代表真实业务数据">演示环境</span>
       <span class="demo-tag mask-tag" title="页面内产品编号与名称已脱敏，金额与收益率按演示口径缩放">脱敏数据</span>
-      <button class="btn btn-plain" id="exportBtn"><span>导出数据</span></button>
     </div>
   </header>
 
@@ -496,7 +500,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 <!--__FA5_PAGES_START__-->
     <div class="position-page fa5 hidden" id="pageEq">
       <div class="panel">
-<div class="sec">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下权益基金投资的合计收益情况</span></div>
+<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下权益基金投资的合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="eq"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅权益类资产）<span class="dm h" id="dm-kp">待补数据</span></h2></div><div class="kpi" id="kp-eq" style="grid-template-columns:repeat(4,1fr)"></div></div>
 <div class="card">
   <div class="hd"><h2>权益类资产组合收益率与真实持仓市值变化<span class="dm h" id="dm-ch">待补数据</span></h2>
@@ -544,7 +548,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageCm">
       <div class="panel">
-<div class="sec">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下商品（黄金）资产投资合计收益情况</span></div>
+<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下商品（黄金）资产投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="cm"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅商品（黄金））</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-19.80%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-22.91%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">28.88%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-34.62%</div></div></div></div>
 <div style="display:none"><svg id="sv-cm" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-cm"></div></div>
 <div class="card">
@@ -604,7 +608,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageCb">
       <div class="panel">
-<div class="sec">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下可转债 ETF 投资合计收益情况</span></div>
+<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下可转债 ETF 投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="cb"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅可转债 ETF）</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-12.40%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-14.45%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">12.94%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-17.77%</div></div></div></div>
 <div style="display:none"><svg id="sv-cb" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-cb"></div></div>
 <div class="card">
@@ -664,7 +668,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageReits">
       <div class="panel">
-<div class="sec">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下 REITs 资产投资合计收益情况</span></div>
+<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下 REITs 资产投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="reits"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅REITs 资产）</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-11.20%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-13.07%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">18.23%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-20.87%</div></div></div></div>
 <div style="display:none"><svg id="sv-reits" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-reits"></div></div>
 <div class="card">
@@ -724,7 +728,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageBond">
       <div class="panel">
-<div class="sec">绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，直投债券 + 债券基金</span></div>
+<div class="sec analysis-section-head">绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，直投债券 + 债券基金</span><button type="button" class="btn btn-plain" data-export-page="bond"><span>导出数据</span></button></div>
 <div class="card"><div class="kpi">
   <div class="k"><div class="l">期末市值（万元）</div><div class="v">48,600</div></div>
   <div class="k"><div class="l">区间绝对收益（万元）</div><div class="v pos">+2,480</div></div>
@@ -769,7 +773,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 
       <div class="table-card">
         <div class="table-header">
-          <h3 class="table-title">基金收益明细</h3>
+          <h3 class="table-title">基金收益明细</h3><button type="button" class="btn btn-plain" data-export-page="position"><span>导出数据</span></button>
           <div class="es-select" id="fundTypeSelect" style="width:140px"></div>
         </div>
         <div class="table-wrap">
@@ -870,11 +874,8 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 
     <!-- SPV管理 -->
     <div class="position-page hidden" id="pageSpv">
-      <div class="info-alert-block">SPV代码以交易流水中的产品代码为准；估值表中的产品名称须与SPV名称或任一别名一致，系统才会将其归属到对应SPV。如名称均不匹配，将导致识别失败。别名为选填项，可按需维护历史名称、横线等格式差异。</div>
+      <p style="margin:0 0 12px;font-size:15px;color:#1A3C6D"><strong>本期分析专户数量：32只</strong></p>
       <div class="spv-card">
-        <div class="table-toolbar">
-          <button class="btn btn-query" id="addSpvBtn"><span>新增SPV</span></button>
-        </div>
         <div class="table-wrap">
           <table class="etf-table auto" id="spvTable">
             <thead><tr>
@@ -1292,7 +1293,7 @@ let rows=[];
 
 const spvSelect=createSelect(document.getElementById('spvSelect'),{
   placeholder:'请选择SPV', filterable:true,
-  items:SPV_LIST.map(function(s){ return { label:s.name+' ('+s.code+')', value:s.code }; })
+  items:SPV_LIST.map(function(s){ return { label:maskedProductText(s.name)+' ('+maskedProductText(s.code)+')', value:s.code }; })
 });
 const startSelect=createSelect(document.getElementById('startSelect'),{
   placeholder:'开始日期', filterable:true,
@@ -1413,7 +1414,8 @@ function renderTable(list){
       if(c.fmt==='money') text=fmtMoney(value);
       else if(c.fmt==='qty') text=fmtMoney(value,0);
       else if(c.fmt==='pct') text=fmtPct(value);
-      else text=value;
+      else if(c.key==='code'||c.key==='name') text=esc(maskedProductText(value));
+else text=value;
       if(c.key==='code') cls+=' link-text';
       if(c.pnl) cls+=' '+pnlClass(value);
       return '<td class="'+cls.trim()+'">'+text+'</td>';
@@ -1495,28 +1497,110 @@ document.getElementById('tableHead').addEventListener('click', function(e){
 });
 
 /* 导出 */
-document.getElementById('exportBtn').addEventListener('click', function(){
-  if(!rows.length){ toast('暂无可导出的数据','warning'); return; }
-  const header=COLUMNS.map(function(c){ return c.label; }).join(',');
-  const lines=rows.map(function(r){
-    return COLUMNS.map(function(c){
-      const v=r[c.key];
-      if(c.fmt==='money') return Number(v).toFixed(2);
-      if(c.fmt==='qty') return Number(v).toFixed(0);
-      if(c.fmt==='pct') return (v*100).toFixed(2)+'%';
-      return '"'+String(v).replace(/"/g,'""')+'"';
+function exportAnalysisData(page){
+  const conf=PAGE_MAP[page];
+  if(!conf || conf.parent!=='投后分析') return;
+  const data=[];
+  const panel=document.getElementById(conf.el);
+  let fileName=conf.crumb.replace(/[\\/:*?"<>|]/g,'-');
+
+  if(page==='position'){
+    if(!rows.length){ toast('暂无可导出的数据','warning'); return; }
+    data.push(COLUMNS.map(function(c){ return c.label; }));
+    rows.forEach(function(r){
+      data.push(COLUMNS.map(function(c){
+        const value=r[c.key];
+        if(c.key==='code'||c.key==='name') return maskedProductText(value);
+        if(c.fmt==='money') return Number(value).toFixed(2);
+        if(c.fmt==='qty') return Number(value).toFixed(0);
+        if(c.fmt==='pct') return (value*100).toFixed(2)+'%';
+        return value;
+      }));
+    });
+    fileName+='_'+maskedProductText(currentSpv().code)+'_'+state.startDate+'_'+state.endDate;
+  }else{
+    const metrics=Array.from(panel.querySelectorAll('.kpi .k'));
+    if(metrics.length){
+      data.push(['指标','数值']);
+      metrics.forEach(function(metric){
+        const label=metric.querySelector('.l'), value=metric.querySelector('.v');
+        if(label&&value) data.push([label.textContent.trim(),value.textContent.trim()]);
+      });
+      data.push([]);
+    }
+
+    panel.querySelectorAll('table').forEach(function(table){
+      if(table.closest('[style*="display:none"],[style*="display: none"]')) return;
+      if(table.querySelector('#tb-'+page+',#tb2-'+page)) return;
+      const heading=table.closest('.card')?.querySelector('.hd h2');
+      if(heading) data.push([heading.textContent.trim()]);
+      Array.from(table.rows).forEach(function(row){
+        if(row.querySelector('td.empty,td[colspan]') && row.cells.length===1) return;
+        data.push(Array.from(row.cells,function(cell){ return cell.textContent.trim(); }));
+      });
+      data.push([]);
+    });
+
+    if(page!=='bond'){
+      const equity=page==='eq';
+      const holdings=equity ? perList(page) : clList(page);
+      if(holdings.length){
+        data.push(['持仓明细']);
+        if(equity){
+          const template=document.createElement('template');
+          template.innerHTML='<table><tbody>'+holdings.map(perRow).join('')+'</tbody></table>';
+          const header=document.getElementById('tb-eq').closest('table').tHead.rows[0];
+          data.push(Array.from(header.cells,function(cell){ return cell.textContent.trim(); }));
+          template.content.querySelectorAll('tr').forEach(function(row){
+            data.push(Array.from(row.cells,function(cell,index){
+              return index<2 ? maskedProductText(cell.textContent.trim()) : cell.textContent.trim();
+            }));
+          });
+        }else{
+          data.push(['产品代码','产品名称','产品类型','期初市值（万元）','期末市值（万元）']);
+          holdings.forEach(function(row){
+            data.push([maskedProductText((row.c||'')+(row.sd||'')),maskedProductText(row.n),row.t,row.m0,row.m1]);
+          });
+        }
+        data.push([]);
+      }
+
+      const nav=D.AS[page];
+      const benchmarks=equity ? BMK.filter(function(name){ return SHOW[name]; }) : [document.getElementById('bs-'+page).value];
+      const market=equity ? D.MV : clAuxSeries(page,'mv');
+      const shares=equity ? D.SHARE : clAuxSeries(page,'sh');
+      const flows=equity ? D.FLOW : clAuxSeries(page,'fl');
+      if(nav&&nav.length){
+        data.push(['每日走势图数据'],['日期','累计收益率'].concat(benchmarks.map(function(name){ return name+'累计收益率'; }),['持仓规模（亿元）','总份额（亿份）','净申赎（亿元）']));
+        const percent=function(value){ return Number.isFinite(value) ? ((value-1)*100).toFixed(4)+'%' : ''; };
+        D.CAL.forEach(function(date,index){
+          data.push([date,percent(nav[index])].concat(benchmarks.map(function(name){ return percent(D.BM[name]?.[index]); }),[market?.[index],shares?.[index],flows?.[index]]));
+        });
+      }
+    }
+  }
+
+  if(!data.some(function(row){ return row.length; })){ toast('暂无可导出的数据','warning'); return; }
+  const csv='\ufeff'+data.map(function(row){
+    return row.map(function(value){
+      let text=String(value ?? '');
+      if(/^[\s]*[=+\-@]/.test(text) && !/^[+-]?(?:\d[\d,]*)(?:\.\d+)?%?$/.test(text)) text="'"+text;
+      return '"'+text.replace(/"/g,'""')+'"';
     }).join(',');
-  });
-  const spv=currentSpv();
-  const csv='\ufeff'+[header].concat(lines).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='持仓数据_'+spv.code+'_'+state.startDate+'_'+state.endDate+'.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
+  }).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=fileName+'.csv';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
   toast('导出成功');
+}
+
+document.querySelectorAll('[data-export-page]').forEach(function(button){
+  button.addEventListener('click',function(){ exportAnalysisData(button.dataset.exportPage); });
 });
 
 /* ============================================================
@@ -1538,7 +1622,7 @@ const UPLOAD={
 
 const uploadSpvSelect=createSelect(document.getElementById('uploadSpvSelect'),{
   placeholder:'请选择SPV产品', filterable:true,
-  items:MOCK_SPV_ROWS.map(function(r){ return { label:r[1]+'（'+r[0]+'）', value:r[0] }; })
+  items:MOCK_SPV_ROWS.map(uploadSpvOption)
 });
 uploadSpvSelect.onChange(function(v){ UPLOAD.spvCode=v; });
 
@@ -1877,10 +1961,24 @@ document.getElementById('detailQuery').addEventListener('click', function(){
 /* ============================================================
    SPV 管理页
    ============================================================ */
-const SPV_ROWS=MOCK_SPV_ROWS.map(function(r){
+function maskedProductText(value){
+  const name=Array.from(String(value || '').trim());
+  const visibleChars=name.length>4 ? 2 : 1;
+  return name.length>2 ? name.slice(0,visibleChars).join('')+'***'+name.slice(-visibleChars).join('') : '***';
+}
+
+function uploadSpvOption(row,idx){
+  const code='SPV-'+String(idx+1).padStart(2,'0');
+  return { label:maskedProductText(row[1])+'（'+code+'）', value:row[0] };
+}
+
+const SPV_ROWS=MOCK_SPV_ROWS.map(function(r,idx){
+  const number=String(idx+1).padStart(2,'0');
+  const aliases=r[2] ? r[2].split(/[,，]/).filter(function(value){ return value.trim(); }) : [];
   return {
-    code:r[0], name:r[1],
-    aliases: r[2]? r[2].split(/[,，]/).map(function(s){ return s.trim(); }).filter(Boolean) : []
+    code:'SPV-'+number,
+    name:maskedProductText(r[1]),
+    aliases:aliases.map(function(_,aliasIdx){ return '专户 '+number+' 别名 '+(aliasIdx+1); })
   };
 });
 
@@ -1917,13 +2015,6 @@ document.querySelectorAll('.dialog-mask').forEach(function(mask){
   mask.addEventListener('click', function(e){ if(e.target===mask) mask.classList.remove('show'); });
 });
 
-document.getElementById('addSpvBtn').addEventListener('click', function(){
-  document.getElementById('newSpvCode').value='';
-  document.getElementById('newSpvName').value='';
-  document.getElementById('newSpvCodeErr').textContent='';
-  document.getElementById('newSpvNameErr').textContent='';
-  document.getElementById('addSpvDialog').classList.add('show');
-});
 document.getElementById('saveNewSpv').addEventListener('click', function(){
   const codeEl=document.getElementById('newSpvCode');
   const nameEl=document.getElementById('newSpvName');
@@ -1948,10 +2039,10 @@ document.getElementById('saveNewSpv').addEventListener('click', function(){
   toast('新增成功');
 
   SPV_LIST.push({ code:code, name:name, spvReturn:null });
-  const items=SPV_LIST.map(function(s){ return { label:s.name+' ('+s.code+')', value:s.code }; });
+  const items=SPV_LIST.map(function(s){ return { label:maskedProductText(s.name)+' ('+maskedProductText(s.code)+')', value:s.code }; });
   spvSelect.setItems(items);
-  uploadSpvSelect.setItems(MOCK_SPV_ROWS.map(function(r){ return { label:r[1]+'（'+r[0]+'）', value:r[0] }; })
-    .concat([{ label:name+'（'+code+'）', value:code }]));
+  uploadSpvSelect.setItems(MOCK_SPV_ROWS.map(uploadSpvOption)
+    .concat([uploadSpvOption([code,name],MOCK_SPV_ROWS.length)]));
 });
 
 const EDIT={ idx:-1, draft:[], editing:-1 };
@@ -2075,7 +2166,6 @@ function switchPage(page, updateHash){
   Object.keys(PAGE_MAP).forEach(function(k){
     document.getElementById(PAGE_MAP[k].el).classList.toggle('hidden', PAGE_MAP[k].el!==conf.el);
   });
-  document.getElementById('exportBtn').classList.toggle('hidden', key!=='position');
   if(updateHash && location.hash!==conf.hash) location.hash=conf.hash;
   window.scrollTo(0,0);
 }
@@ -2158,8 +2248,14 @@ function ticks(lo,hi){
 }
 
 /* ========== 辅助两图：总份额 / 净申赎 ========== */
+function chartWidth(svg,height){
+  var width=Math.max(240,Math.round(svg.clientWidth || 1000));
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  return width;
+}
 function auxSVG(id, series, opt){
   var s=document.getElementById(id); if(!s){ return; }
+  var W=chartWidth(s,H);
   var CAL=D.CAL, n=CAL.length, A=D.AS.eq, i, k;
   var SHW=opt.show||SHOW;
   var X=function(i){ return PL+i*(W-PL-PR)/(n-1); };
@@ -2409,6 +2505,8 @@ function draw(p){
 }
 
 function drawEq(){
+  var svg=document.getElementById('sv-eq');
+  var W=chartWidth(svg,H);
   var n=D.CALN, A=D.AS.eq, M=D.MV, k0=FT.bench, i, k;
   if(!A||!M||M.length!==n){ return; }
   var vals=[], on=[];
@@ -2476,8 +2574,8 @@ function drawEq(){
   for(i=0;i<BMK.length;i++){
     s+='<circle id="cd-eq-'+i+'" r="3.5" fill="'+BMC[BMK[i]]+'" stroke="#fff" stroke-width="1.4" opacity="0"/>';
   }
-  document.getElementById('sv-eq').innerHTML=s;
-  GEO['eq']={lo:lo,hi:hi,mode:'cum',n:n,X:X,Y:Y,YM:YM,mhi:mhi};
+  svg.innerHTML=s;
+  GEO['eq']={W:W,lo:lo,hi:hi,mode:'cum',n:n,X:X,Y:Y,YM:YM,mhi:mhi};
 }
 
 function setView(p,m){
@@ -2547,7 +2645,7 @@ function hoverEq(rect,g,i){
   var b0=D.BM[k0][i]-1;
   h+='<div class="df">vs '+k0+' 差 '+((av-b0)>=0?'+':'')+((av-b0)*100).toFixed(2)+'pp</div>';
   tip.innerHTML=h;
-  var px=x/W*rect.width, py=Math.min(ya,g.Y(b0));
+  var px=x/g.W*rect.width, py=Math.min(ya,g.Y(b0));
   var left=px+16; if(left+196>rect.width){ left=px-212; } if(left<0){ left=4; }
   tip.style.left=left+'px';
   tip.style.top=Math.max(2,Math.min(py-8,rect.height-92))+'px';
@@ -2561,8 +2659,9 @@ function bindHover(p){
     var g=GEO[p]; if(!g){ return; }
     var rect=svg.getBoundingClientRect();
     if(!rect.width){ return; }
-    var vx=(e.clientX-rect.left)*W/rect.width;
-    var step=(W-PL-PR)/(g.n-1);
+    var plotWidth=g.W || W;
+    var vx=(e.clientX-rect.left)*plotWidth/rect.width;
+    var step=(plotWidth-PL-PR)/(g.n-1);
     var i=Math.round((vx-PL)/step);
     i=Math.max(0,Math.min(g.n-1,i));
     if(p==='eq'){ hoverEq(rect,g,i); return; }
@@ -2708,7 +2807,7 @@ function toggleMon(i){
 function monChart(){
   var svg=document.getElementById('sv-mon'); if(!svg||!MONTH){ return; }
   hideMon();
-  var W=1000,H=252,PL=64,PR=16,PT=32,PB=44,i,j,k;
+  var H=252,W=chartWidth(svg,H),PL=64,PR=16,PT=32,PB=44,i,j,k;
   var n=MONTH.length;
   var ser=[]; for(j=0;j<3;j++){ if(MSHOW[j]){ ser.push(j); } }
   var m=ser.length;
@@ -3181,7 +3280,7 @@ function clDrawAux(p,kind){
   var ser=clAuxSeries(p,kind); if(!ser){ return; }
   var bs=document.getElementById('bs-'+p), k=bs?bs.value:null;
   var nav=D.AS[p], bm=(k&&D.BM[k])?D.BM[k]:null, n=nav.length, i;
-  var W=1000,H=260,PL=66,PR=80,PT=18,PB=38;
+  var H=260,W=chartWidth(svg,H),PL=66,PR=80,PT=18,PB=38;
   var vals=[];
   for(i=0;i<n;i++){ vals.push(nav[i]-1); if(bm){ vals.push(bm[i]-1); } }
   var dmin=Math.min.apply(null,vals), dmax=Math.max.apply(null,vals);
@@ -3258,15 +3357,15 @@ function clDrawAux(p,kind){
   h+='<text transform="translate('+(W-12)+','+((PT+H-PB)/2)+') rotate(90)" text-anchor="middle" fill="#A8B1BF" font-size="11">'+CLANM[kind]+'</text>';
   h+='<line id="ha-'+kind+'-'+p+'" x1="0" y1="'+PT+'" x2="0" y2="'+(H-PB)+'" stroke="#9AA5B5" stroke-dasharray="3,3" opacity="0"/>';
   svg.innerHTML=h;
-  svg.__g={X:X,Y:Y,Y2:Y2,n:n,ser:ser,nav:nav,bm:bm,k:k,kind:kind};
+  svg.__g={W:W,X:X,Y:Y,Y2:Y2,n:n,ser:ser,nav:nav,bm:bm,k:k,kind:kind};
   ['bam','bas','baf'].forEach(function(pre){ var e=document.getElementById(pre+'-'+p); if(e&&k){ e.textContent=k; } });
   if(!svg.__bound){
     svg.__bound=1;
     svg.addEventListener('mousemove',function(e){
       var g=svg.__g; if(!g){ return; }
       var rect=svg.getBoundingClientRect(); if(!rect.width){ return; }
-      var vx=(e.clientX-rect.left)*W/rect.width;
-      var i=Math.round((vx-PL)/((W-PL-PR)/g.n)); i=Math.max(0,Math.min(g.n-1,i));
+      var vx=(e.clientX-rect.left)*g.W/rect.width;
+      var i=Math.round((vx-PL)/((g.W-PL-PR)/(g.n-1))); i=Math.max(0,Math.min(g.n-1,i));
       var hl=document.getElementById('ha-'+g.kind+'-'+p), x=g.X(i);
       hl.setAttribute('x1',x); hl.setAttribute('x2',x); hl.setAttribute('opacity','1');
       var tip=document.getElementById('tp'+g.kind+'-'+p), ra=g.nav[i]-1, rb=g.bm?g.bm[i]-1:null;
@@ -3275,7 +3374,7 @@ function clDrawAux(p,kind){
       if(rb!==null){ hh+='<div class="r"><i style="background:#1A3C6D"></i>'+g.k+'<b>'+(rb>=0?'+':'')+(rb*100).toFixed(2)+'%</b></div>'; }
       hh+='<div class="df">'+CLANM[g.kind]+' '+clAuxFmt(g.kind,g.ser[i])+'</div>';
       tip.innerHTML=hh;
-      var px=x/W*rect.width, left=px+14;
+      var px=x/g.W*rect.width, left=px+14;
       if(left+190>rect.width){ left=px-206; }
       if(left<0){ left=4; }
       tip.style.left=left+'px'; tip.style.top='10px';
@@ -3325,7 +3424,7 @@ function clMonAbs(p){
   }
   var st=clNS(Math.max(Math.abs(hiV),Math.abs(loV),1)/2);
   var hi=Math.max(st,Math.ceil(hiV/st)*st), lo=Math.min(0,Math.floor(loV/st)*st);
-  var W=1000,H=250,PL=76,PR=86,PT=18,PB=40;
+  var H=250,W=chartWidth(svg,H),PL=76,PR=86,PT=18,PB=40;
   var xw=(W-PL-PR)/(n+1.5), bw=Math.min(38,xw*0.52);
   var X=function(i){ return PL+xw*(i+0.5); };
   var Y=function(v){ return PT+(hi-v)*(H-PT-PB)/(hi-lo); };
@@ -3435,6 +3534,33 @@ function clMonAbs(p){
 })();
 
 ['cm','cb','reits'].forEach(function(p){ clInit(p); });
+if(typeof ResizeObserver === 'function'){
+  var chartRedraw={
+    'sv-eq':function(){ hideHover('eq'); drawEq(); },
+    'sv-sh':function(){ hideAux('sh'); drawAux(); },
+    'sv-fl':function(){ hideAux('fl'); drawAux(); },
+    'sv-mon':monChart
+  };
+  ['cm','cb','reits'].forEach(function(p){
+    ['mv','sh','fl'].forEach(function(kind){
+      chartRedraw['sv'+kind+'-'+p]=function(){ clDrawAux(p,kind); };
+    });
+    chartRedraw['svm-'+p]=function(){ clMonAbs(p); };
+  });
+  var chartObserver=new ResizeObserver(function(entries){
+    var redrawAux=false;
+    entries.forEach(function(entry){
+      if(!entry.contentRect.width){ return; }
+      var id=entry.target.id;
+      if(id==='sv-sh'||id==='sv-fl'){ redrawAux=true; }
+      else { chartRedraw[id](); }
+    });
+    if(redrawAux){ hideAux('sh'); hideAux('fl'); drawAux(); }
+  });
+  Object.keys(chartRedraw).forEach(function(id){
+    chartObserver.observe(document.getElementById(id));
+  });
+}
 
 </script>
 <!--__FA5_JS_END__-->
