@@ -3728,9 +3728,14 @@ function addClassAnalysisSections(page){
     if(!table) return;
     const columns=table.rows[0].cells.length;
     while(table.rows.length>1) table.deleteRow(1);
+    const headCells=Array.from(table.rows[0].cells);
     const addRow=function(values){
       const row=table.insertRow();
-      for(let i=0;i<columns;i++){ row.insertCell().textContent=values[i] ?? '—'; }
+      for(let i=0;i<columns;i++){
+        const cell=row.insertCell();
+        if(headCells[i] && headCells[i].className) cell.className=headCells[i].className;
+        cell.textContent=values[i] ?? '—';
+      }
     };
     const scopes=['全部','场内','场外'];
     if(id==='short-eq') scopes.forEach(function(scope){ addRow([scope]); });
