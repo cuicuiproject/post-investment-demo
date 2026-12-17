@@ -540,7 +540,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 <div class="sec">五、持仓结构特征</div>
 <div class="card"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">最新权益持仓结构特征<span class="dm h" id="dm-st">待补数据</span><span style="font-size:12.5px;font-weight:400;color:#8A93A3">数据口径：以 2026-11-20 最新估值表持仓为准，同一基金跨专户合并统计</span></h2><div id="st-eq"></div></div>
 <div class="sec" style="border-left-color:#8A93A3">附：持仓资产明细</div>
-<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索编号或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品编号</th><th>产品名称</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
+<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索代码或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品代码</th><th>产品名称</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
   
 </div>
     </div>
@@ -3586,9 +3586,10 @@ function addClassAnalysisSections(page){
     };
     const scopes=['全部','场内','场外'];
     if(id==='short-eq') scopes.forEach(function(scope){ addRow([scope]); });
-    if(id==='tim-eq') scopes.forEach(function(scope){
-      Array.from(benchmark.options).forEach(function(option){ addRow([scope,option.value]); });
-    });
+    if(id==='tim-eq'){
+      const tradingBenchmark={cm:'Au99.99',cb:'中证转债',reits:'待确认 REITs 基准'}[page];
+      scopes.forEach(function(scope){ addRow([scope,tradingBenchmark]); });
+    }
     if(id==='sty-tb') scopes.forEach(function(scope){ addRow(['部门维度',scope]); });
     if(id==='st-eq'){
       const items=(D.PER[page]||[]).filter(function(row){ return row.m1>0; });
