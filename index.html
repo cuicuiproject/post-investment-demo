@@ -866,8 +866,8 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 
     <!-- SPV管理 -->
     <div class="position-page hidden" id="pageSpv">
-      <p style="margin:0 0 12px;font-size:15px;color:#1A3C6D"><strong>本期分析专户数量：32只</strong></p>
       <div class="spv-card">
+        <div class="table-toolbar" style="align-items:center;gap:12px"><span id="spvCount" style="margin-right:auto" aria-live="polite"></span><button type="button" class="btn btn-query" id="addSpvBtn"><span>新增SPV</span></button></div>
         <div class="table-wrap">
           <table class="etf-table auto" id="spvTable">
             <thead><tr>
@@ -879,30 +879,31 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
             <tbody id="spvBody"></tbody>
           </table>
         </div>
+        <nav id="spvPager" class="task-pagination" aria-label="SPV 列表分页"></nav>
       </div>
     </div>
   </main>
 </div>
 
 <!-- 新增SPV -->
-<div class="dialog-mask" id="addSpvDialog">
+<div class="dialog-mask" id="addSpvDialog" role="dialog" aria-modal="true" aria-labelledby="addSpvTitle">
   <div class="dialog">
     <div class="dialog-header">
-      <span class="dialog-title">新增SPV</span>
+      <span class="dialog-title" id="addSpvTitle">新增SPV</span>
       <button class="dialog-close" data-close="addSpvDialog">✕</button>
     </div>
     <div class="dialog-body">
       <div class="form-row">
-        <div class="row-label">SPV代码</div>
+        <label class="row-label" for="newSpvCode"><span aria-hidden="true" style="color:#d9363e">* </span>SPV代码</label>
         <div class="row-control">
-          <input class="input" id="newSpvCode" maxlength="64" placeholder="请输入唯一SPV代码">
+          <input class="input" id="newSpvCode" required maxlength="64" placeholder="请输入唯一SPV代码">
           <div class="form-error" id="newSpvCodeErr"></div>
         </div>
       </div>
       <div class="form-row">
-        <div class="row-label">SPV名称</div>
+        <label class="row-label" for="newSpvName"><span aria-hidden="true" style="color:#d9363e">* </span>SPV名称</label>
         <div class="row-control">
-          <input class="input" id="newSpvName" maxlength="128" placeholder="请输入SPV名称">
+          <input class="input" id="newSpvName" required maxlength="128" placeholder="请输入SPV名称">
           <div class="form-error" id="newSpvNameErr"></div>
         </div>
       </div>
@@ -1974,13 +1975,36 @@ const SPV_ROWS=MOCK_SPV_ROWS.map(function(r,idx){
   };
 });
 
+const SPV_PAGE_SIZE=10;
+let spvPage=1;
+
+function renderSpvPager(total){
+  const pages=Math.max(1,Math.ceil(total/SPV_PAGE_SIZE));
+  spvPage=Math.max(1,Math.min(spvPage,pages));
+  document.getElementById('spvCount').textContent='SPV数量：'+total+'只';
+  const pager=document.getElementById('spvPager');
+  pager.innerHTML=total ? '<button type="button" class="pager-btn" data-spv-step="-1"'+(spvPage===1?' disabled':'')+'>上一页</button>'+
+    '<span aria-live="polite">第 '+spvPage+' / '+pages+' 页</span>'+
+    '<button type="button" class="pager-btn" data-spv-step="1"'+(spvPage===pages?' disabled':'')+'>下一页</button>' : '';
+}
+
+document.getElementById('spvPager').addEventListener('click',function(event){
+  const button=event.target.closest('[data-spv-step]');
+  if(!button||button.disabled) return;
+  spvPage+=Number(button.dataset.spvStep);
+  renderSpvTable();
+});
+
 function renderSpvTable(){
+  renderSpvPager(SPV_ROWS.length);
   const body=document.getElementById('spvBody');
   if(!SPV_ROWS.length){
     body.innerHTML='<tr class="empty-row"><td colspan="4">暂无数据</td></tr>';
     return;
   }
-  body.innerHTML=SPV_ROWS.map(function(r,idx){
+  const start=(spvPage-1)*SPV_PAGE_SIZE;
+  body.innerHTML=SPV_ROWS.slice(start,start+SPV_PAGE_SIZE).map(function(r,index){
+    const idx=start+index;
     const alias=r.aliases.length
       ? '<div class="alias-text">'+r.aliases.map(esc).join('、')+'</div>'
       : '<span class="alias-empty">-</span>';
@@ -2007,6 +2031,14 @@ document.querySelectorAll('.dialog-mask').forEach(function(mask){
   mask.addEventListener('click', function(e){ if(e.target===mask) mask.classList.remove('show'); });
 });
 
+document.getElementById('addSpvBtn').addEventListener('click',function(){
+  ['newSpvCode','newSpvName'].forEach(function(id){
+    document.getElementById(id).value='';
+    document.getElementById(id+'Err').textContent='';
+  });
+  document.getElementById('addSpvDialog').classList.add('show');
+  document.getElementById('newSpvCode').focus();
+});
 document.getElementById('saveNewSpv').addEventListener('click', function(){
   const codeEl=document.getElementById('newSpvCode');
   const nameEl=document.getElementById('newSpvName');
@@ -2016,7 +2048,7 @@ document.getElementById('saveNewSpv').addEventListener('click', function(){
   let ok=true;
 
   if(!code){ codeErr.textContent='请输入SPV代码'; ok=false; }
-  else if(SPV_ROWS.some(function(r){ return r.code.toLowerCase()===code.toLowerCase(); })){
+  else if(MOCK_SPV_ROWS.some(function(r){ return r[0].toLowerCase()===code.toLowerCase(); }) || SPV_LIST.some(function(r){ return r.code.toLowerCase()===code.toLowerCase(); })){
     codeErr.textContent='SPV代码已存在'; ok=false;
   }else{ codeErr.textContent=''; }
 
@@ -2025,7 +2057,10 @@ document.getElementById('saveNewSpv').addEventListener('click', function(){
 
   if(!ok) return;
 
-  SPV_ROWS.unshift({ code:code, name:name, aliases:[] });
+  MOCK_SPV_ROWS.push([code,name,'']);
+  const displayCode='SPV-'+String(MOCK_SPV_ROWS.length).padStart(2,'0');
+  SPV_ROWS.unshift({ code:displayCode, name:maskedProductText(name), aliases:[] });
+  spvPage=1;
   renderSpvTable();
   closeDialog('addSpvDialog');
   toast('新增成功');
@@ -2033,8 +2068,7 @@ document.getElementById('saveNewSpv').addEventListener('click', function(){
   SPV_LIST.push({ code:code, name:name, spvReturn:null });
   const items=SPV_LIST.map(function(s){ return { label:maskedProductText(s.name)+' ('+maskedProductText(s.code)+')', value:s.code }; });
   spvSelect.setItems(items);
-  uploadSpvSelect.setItems(MOCK_SPV_ROWS.map(uploadSpvOption)
-    .concat([uploadSpvOption([code,name],MOCK_SPV_ROWS.length)]));
+  uploadSpvSelect.setItems(MOCK_SPV_ROWS.map(uploadSpvOption));
 });
 
 const EDIT={ idx:-1, draft:[], editing:-1 };
