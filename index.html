@@ -435,7 +435,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 .fa5 .page-head{margin:0 0 4px}
 .fa5 .tblwrap{overflow-x:auto}
 
-/* ===== 资产收益汇总（每类资产 · 两口径） ===== */
+/* ===== 资产收益汇总（每类资产 · 按状态口径） ===== */
 #pageOverview .ov-card{position:relative;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #pageOverview .ov-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ovc);
   opacity:.85;transition:opacity .15s}
@@ -448,10 +448,6 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 #pageOverview .ov-tbl{width:100%;min-width:0;table-layout:auto;border-collapse:separate;border-spacing:0}
 #pageOverview .ov-tbl th{position:static;height:34px;padding:0 12px;background:#F5F9FD;color:#4A5C77;font-size:12px;font-weight:600;
   text-align:right;border:0;border-bottom:1px solid #E3ECF6;white-space:nowrap}
-#pageOverview .ov-tbl tr.grp th{height:32px;text-align:center;font-size:12px;border-bottom:1px solid #DCE7F4}
-#pageOverview .ov-tbl tr.grp th.gh1{background:#E4EEFA;color:#21548F}
-#pageOverview .ov-tbl tr.grp th.gh2{background:#FCEFE0;color:#A05A12}
-#pageOverview .ov-tbl tr.grp th:first-child{text-align:left;vertical-align:middle;background:#E4EEFA;color:#21548F}
 #pageOverview .ov-tbl th:first-child{text-align:left;width:96px}
 #pageOverview .ov-tbl td{height:42px;padding:0 12px;font-size:13px;line-height:1.4;color:#303133;text-align:right;
   border:0;border-bottom:1px solid #F0F4FA;white-space:nowrap;overflow:visible;text-overflow:clip;
@@ -460,7 +456,6 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 #pageOverview .ov-tbl tbody tr:last-child td{border-bottom:0}
 #pageOverview .ov-tbl tbody tr.total td{background:#F4F8FE;font-weight:700}
 #pageOverview .ov-tbl tbody tr:hover td{background:#F0F6FD}
-#pageOverview .ov-tbl .gl{border-left:2px solid #DCE7F5}
 #pageOverview .ov-tbl td.key{font-weight:700}
 #pageOverview .ov-tbl td.pos{color:#C0392B}
 #pageOverview .ov-tbl td.neg{color:#1E7A45}
@@ -2330,34 +2325,34 @@ const PAGE_MAP={
   spv:{ el:'pageSpv', parent:'数据维护', crumb:'SPV管理', hash:'#/maintenance/spv' }
 };
 
-/* ===== 资产收益汇总：五类资产，每类按两口径（按来源 / 按状态）展示，金额单位：万元 ===== */
-/* 权益类：两口径汇总数据1211(3).xlsx（原值单位元）；其余四类客户尚未提供两口径数据，先留「—」 */
+/* ===== 资产收益汇总：五类资产，每类展示【范围 / 只数 / 期末浮盈 / 已实现收益 / 合计】 ===== */
+/* 演示用示例数据（金额存元，展示时换算万元） */
 var OV2={
   classes:[
     {page:'eq',label:'权益类',color:'#3F6FA8',tag:'',data:{
-      '全部':[128,12864500.0,-3421800.0,567200.0,10009900.0,11523599.999999998,-1513700.0,10009900.0],
-      '场内':[62,4862000.0,-1986600.0,421000.0,3296400.0,5028800.0,-1732400.0,3296400.0],
-      '场外':[66,8002500.0,-1435200.0,146200.0,6713500.0,6494800.0,218700.0,6713500.0]
+      '全部':[128,11523600,-1513700,10009900],
+      '场内':[62,5028800,-1732400,3296400],
+      '场外':[66,6494800,218700,6713500]
     }},
     {page:'cm',label:'黄金类',color:'#D9A521',tag:'',data:{
-      '全部':[24,4123600.0,881400.0,120500.0,5125500.0,4682000.0,443500.0,5125500.0],
-      '场内':[12,2361800.0,526400.0,81199.99999999999,2969400.0,2635500.0,333900.0,2969400.0],
-      '场外':[12,1761800.0,355000.0,39300.0,2156100.0,2046500.0,109600.00000000001,2156100.0]
+      '全部':[24,4682000,443500,5125500],
+      '场内':[12,2635500,333900,2969400],
+      '场外':[12,2046500,109600,2156100]
     }},
     {page:'cb',label:'可转债类',color:'#8A6BB1',tag:'',data:{
-      '全部':[36,2684200.0,-963500.0,241800.0,1962500.0,2418600.0,-456100.0,1962500.0],
-      '场内':[28,2143000.0,-812400.0,200600.0,1531200.0,1894400.0,-363200.0,1531200.0],
-      '场外':[8,541200.0,-151100.0,41200.0,431300.0,524200.0,-92899.99999999999,431300.0]
+      '全部':[36,2418600,-456100,1962500],
+      '场内':[28,1894400,-363200,1531200],
+      '场外':[8,524200,-92900,431300]
     }},
     {page:'reits',label:'REITs 类',color:'#2E9586',tag:'',data:{
-      '全部':[18,1567200.0,314800.0,423600.0,2305600.0,1289400.0,1016200.0,2305600.0],
-      '场内':[14,1226500.0,253000.0,341000.0,1820500.0,1012200.0,808300.0,1820500.0],
-      '场外':[4,340700.0,61800.0,82600.0,485100.0,277200.0,207900.0,485100.0]
+      '全部':[18,1289400,1016200,2305600],
+      '场内':[14,1012200,808300,1820500],
+      '场外':[4,277200,207900,485100]
     }},
     {page:'bond',label:'债券类',color:'#B06A4B',tag:'',data:{
-      '全部':[46,8921500.0,-1084200.0,1056400.0,8893700.0,8624000.0,269700.0,8893700.0],
-      '场内':[20,3521600.0000000005,-582000.0,521800.0,3461400.0,3307200.0000000005,154200.0,3461400.0],
-      '场外':[26,5399900.0,-502200.0,534600.0,5432300.0,5316799.999999999,115500.0,5432300.0]
+      '全部':[46,8624000,269700,8893700],
+      '场内':[20,3307200,154200,3461400],
+      '场外':[26,5316800,115500,5432300]
     }}
   ]
 };
@@ -2366,27 +2361,25 @@ function ovWan(v){
 }
 function ovHead(){
   return '<thead>'+
-    '<tr class="grp"><th rowspan="2">范围</th><th colspan="5" class="gh1">口径一：按来源</th><th colspan="3" class="gh2 gl">口径二：按状态</th></tr>'+
-    '<tr><th>只数（只）</th><th>持有收益（万元）</th><th>交易收益（万元）</th><th>分红收益（万元）</th><th class="key">合计（万元）</th>'+
-      '<th class="gl">期末浮盈（万元）</th><th>已实现收益（万元）</th><th class="key">合计（万元）</th></tr>'+
+    '<tr><th>范围</th><th>只数（只）</th><th>期末浮盈（万元）</th><th>已实现收益（万元）</th><th class="key">合计（万元）</th></tr>'+
   '</thead>';
 }
 function ovBody(data){
   return '<tbody>'+['全部','场内','场外'].map(function(scope){
     const row=data ? data[scope] : null;
     let tds='<td>'+scope+'</td>';
-    for(let i=0;i<8;i++){
-      const key=(i===4||i===7)?' key':'';
-      if(!row){
-        tds+='<td class="cnt'+(i===5?' gl':'')+(key)+'">—</td>';
+    for(let j=0;j<4;j++){
+      const key=(j===3)?' key':'';
+      if(!row||row[j]===undefined){
+        tds+='<td class="cnt'+key+'">—</td>';
         continue;
       }
-      const v=row[i];
-      if(i===0){
+      const v=row[j];
+      if(j===0){
         tds+='<td class="cnt">'+v.toLocaleString('en-US')+'</td>';
       }else{
         const cls=v<0?'neg':(v>0?'pos':'cnt');
-        tds+='<td class="'+cls+(i===5?' gl':'')+(key)+'">'+ovWan(v)+'</td>';
+        tds+='<td class="'+cls+key+'">'+ovWan(v)+'</td>';
       }
     }
     const trCls=(scope==='全部'?'total ':'')+(row?'':'dash');
@@ -4129,7 +4122,7 @@ if(typeof ResizeObserver === 'function'){
       if(typeof row.abs==='number'){ row.abs=row.abs*kAmt; }
     });
 
-    /* 汇总页：权益类两口径金额按比例折算，只数不变 */
+    /* 汇总页：权益类金额按比例折算，只数不变 */
     var eqCls=OV2.classes.filter(function(c){ return c.page==='eq'; })[0];
     if(eqCls&&eqCls.data){
       ['全部','场内','场外'].forEach(function(scope){
