@@ -473,6 +473,87 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 @media (max-width:900px){
   #pageOverview .ov-tbl th,#pageOverview .ov-tbl td{padding:0 7px;font-size:12px}
 }
+/* ===== 异步计算任务（右上角任务列表 + 区间任务） ===== */
+.range-pill{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 11px;border-radius:13px;
+  font-size:12.5px;color:#9A5E00;background:#FFF3D6;border:1px solid #EDBE63;font-weight:600;cursor:pointer;white-space:nowrap;
+  box-shadow:0 0 0 2px rgba(237,190,99,.22);transition:.18s}
+.range-pill:hover{background:#FFE9B0;border-color:#E0A93F;color:#8A5200}
+.range-pill svg{flex-shrink:0;color:#C98A12}
+.range-pill.on{background:#D99000;border-color:#D99000;color:#fff;font-weight:600}
+.range-pill.on svg{color:#fff}
+.task-entry{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;
+  border-radius:4px;border:1px solid #a8c3e0;background:#eef4fb;color:#003b8e;font-size:12.5px;
+  cursor:pointer;white-space:nowrap;transition:.18s}
+.task-entry:hover{background:#003b8e;border-color:#003b8e;color:#fff}
+.task-entry svg{flex-shrink:0}
+.task-badge{display:none;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#d46b08;
+  color:#fff;font-size:11px;line-height:16px;text-align:center;font-weight:700}
+.task-badge.show{display:inline-block}
+.task-badge.run{background:#003b8e}
+@media (max-width:1100px){ .range-pill{display:none} }
+.task-bar{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 24px;background:#fff7e6;
+  border-bottom:1px solid #ffe7ba;font-size:12.5px;color:#8a5a00;flex-shrink:0;line-height:1.5}
+.task-bar.hidden{display:none}
+.task-bar .tb-ico{width:15px;height:15px;border-radius:50%;background:#d46b08;color:#fff;font-size:11px;
+  font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.task-bar b{color:#7a4a00}
+.task-bar .tb-sp{flex:1}
+.task-bar button{height:24px;padding:0 10px;border-radius:4px;font-size:12px;cursor:pointer;
+  border:1px solid #e9c98a;background:#fff;color:#8a5a00;transition:.15s}
+.task-bar button:hover{background:#d46b08;border-color:#d46b08;color:#fff}
+.task-mask{position:fixed;inset:0;background:rgba(15,28,48,.35);z-index:300;opacity:0;visibility:hidden;transition:.22s}
+.task-mask.show{opacity:1;visibility:visible}
+.task-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:#fff;z-index:301;
+  display:flex;flex-direction:column;box-shadow:-8px 0 28px rgba(15,28,48,.16);
+  transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1)}
+.task-drawer.open{transform:translateX(0)}
+.td-head{display:flex;align-items:flex-start;gap:10px;padding:18px 20px 14px;border-bottom:1px solid #eef1f5}
+.td-head h3{margin:0 0 4px;font-size:16px;color:#1f2d3d;font-weight:700}
+.td-head p{margin:0;font-size:12px;color:#8a94a6;line-height:1.6}
+.td-close{margin-left:auto;width:28px;height:28px;border:none;background:transparent;border-radius:4px;
+  font-size:20px;line-height:1;color:#909399;cursor:pointer;flex-shrink:0}
+.td-close:hover{background:#f5f7fa;color:#333}
+.td-new{padding:16px 20px;background:#f8fafd;border-bottom:1px solid #eef1f5}
+.td-new-title{font-size:12.5px;font-weight:600;color:#33415c;margin-bottom:10px}
+.td-range{display:flex;align-items:center;gap:8px}
+.td-range label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:11px;color:#8a94a6;min-width:0}
+.td-range input[type=date]{height:32px;padding:0 8px;border:1px solid #d6deea;border-radius:4px;font-size:12.5px;
+  color:#303133;width:100%;font-family:inherit;background:#fff}
+.td-range input[type=date]:focus{outline:none;border-color:#003b8e;box-shadow:0 0 0 2px rgba(0,59,142,.08)}
+.td-range>span{color:#a8b2c2;font-size:12px;padding-top:14px}
+.td-err{min-height:16px;margin-top:6px;font-size:11.5px;color:#c0392b}
+.td-submit{width:100%;height:34px;margin-top:4px;font-size:13px}
+.td-list-head{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 6px;font-size:12px;color:#5c6577;font-weight:600}
+.td-count{font-weight:400;color:#8a94a6}
+.td-list{flex:1;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:10px}
+.task-empty{padding:28px 0;text-align:center;font-size:12.5px;color:#a8b2c2;line-height:1.9}
+.task-empty span{font-size:11.5px;color:#c0c8d4}
+.task-item{border:1px solid #e6ebf2;border-radius:6px;padding:11px 12px 10px;background:#fff;transition:.18s}
+.task-item.running{border-color:#a8c3e0;background:#f6faff}
+.task-item.done{border-color:#d6e3d6}
+.task-item.active{border-color:#003b8e;box-shadow:0 0 0 1px #003b8e inset;background:#f3f8ff}
+.ti-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ti-id{font-size:12px;color:#8a94a6;font-family:Consolas,Menlo,monospace}
+.ti-st{font-size:11.5px;padding:1px 8px;border-radius:9px;display:inline-flex;align-items:center;gap:4px}
+.ti-st.queued{background:#f2f4f7;color:#7b8494}
+.ti-st.running{background:#e8f0fb;color:#003b8e}
+.ti-st.done{background:#eaf5ec;color:#1e7a45}
+.ti-st .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.ti-st.running .dot{animation:taskPulse 1s infinite}
+@keyframes taskPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.ti-range{margin-top:7px;font-size:14px;font-weight:600;color:#1f2d3d;letter-spacing:.2px}
+.ti-days{margin-left:8px;font-size:11.5px;font-weight:400;color:#8a94a6}
+.ti-meta{margin-top:3px;font-size:11.5px;color:#a0aabb}
+.ti-bar{height:5px;border-radius:3px;background:#e3ebf6;margin-top:9px;overflow:hidden}
+.ti-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#3f6fa8,#003b8e);transition:width .2s linear}
+.ti-stage{margin-top:6px;font-size:11.5px;color:#4a6b9a}
+.ti-acts{display:flex;gap:8px;margin-top:9px}
+.ti-btn{height:26px;padding:0 12px;border-radius:4px;font-size:12px;cursor:pointer;border:1px solid #d6deea;background:#fff;color:#5c6577;transition:.15s}
+.ti-btn:hover{border-color:#b9cbe2;color:#003b8e}
+.ti-btn.primary{background:#003b8e;border-color:#003b8e;color:#fff}
+.ti-btn.primary:hover{background:#002e6f}
+.ti-btn.primary:disabled{background:#e8f0fb;border-color:#c9daf0;color:#7b9cc4;cursor:default}
+.ti-btn.danger:hover{border-color:#e3b4ac;color:#c0392b;background:#fdf5f4}
 /*__FA5_CSS_END__*/
 </style>
 </head>
@@ -529,9 +610,26 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
       </div>
     </div>
     <div class="header-right">
+      <span class="range-pill" id="rangePill" title="点击打开任务列表，按任务区间切换各页面数据">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.2 1.8v2.4M10.8 1.8v2.4"/></svg>
+        <span id="rangePillText">2026-01-01 ~ 2026-11-20 · 213 个交易日</span>
+      </span>
+      <button type="button" class="task-entry" id="taskEntry" title="查看异步计算任务列表">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/><circle cx="13.2" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+        <span>任务列表</span>
+        <span class="task-badge" id="taskBadge">0</span>
+      </button>
       <span class="demo-tag" title="本页面为演示版本，页面内数据为示例数据，不代表真实业务数据">演示环境</span>
     </div>
   </header>
+  <div class="task-bar hidden" id="taskBar">
+    <span class="tb-ico">!</span>
+    <span id="taskBarText"></span>
+    <span class="tb-sp"></span>
+    <button type="button" id="taskBarOpen">切换任务</button>
+    <button type="button" id="taskBarReset">恢复默认区间</button>
+  </div>
+
 
   <main class="content">
 <!--__FA5_PAGES_START__-->
@@ -542,7 +640,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
         <div class="position-page fa5 hidden" id="pageEq">
       <div class="panel">
-<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下权益基金投资的合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="eq"><span>导出数据</span></button></div>
+<div class="sec analysis-section-head">一、绝对收益统计<button type="button" class="btn btn-plain" data-export-page="eq"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅权益类资产）<span class="dm h" id="dm-kp">待补数据</span></h2></div><div class="kpi" id="kp-eq" style="grid-template-columns:repeat(4,1fr)"></div></div>
 <div class="card">
   <div class="hd"><h2>权益类资产组合收益率与真实持仓市值变化<span class="dm h" id="dm-ch">待补数据</span></h2>
@@ -584,13 +682,13 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 <div class="sec">五、持仓结构特征</div>
 <div class="card"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">最新权益持仓结构特征<span class="dm h" id="dm-st">待补数据</span><span style="font-size:12.5px;font-weight:400;color:#8A93A3">数据口径：以 2026-11-20 最新估值表持仓为准，同一基金跨专户合并统计</span></h2><div id="st-eq"></div></div>
 <div class="sec" style="border-left-color:#8A93A3">附：持仓资产明细</div>
-<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索代码或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品代码</th><th>产品名称</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
+<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b id="eqAbsAmt" style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索代码或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品代码</th><th>产品名称</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
   
 </div>
     </div>
     <div class="position-page fa5 hidden" id="pageCm">
       <div class="panel">
-<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下商品（黄金）资产投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="cm"><span>导出数据</span></button></div>
+<div class="sec analysis-section-head">一、绝对收益统计<button type="button" class="btn btn-plain" data-export-page="cm"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅商品（黄金））</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-19.80%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-22.91%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">28.88%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-34.62%</div></div></div></div>
 <div style="display:none"><svg id="sv-cm" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-cm"></div></div>
 <div class="card">
@@ -650,7 +748,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageCb">
       <div class="panel">
-<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下可转债 ETF 投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="cb"><span>导出数据</span></button></div>
+<div class="sec analysis-section-head">一、绝对收益统计<button type="button" class="btn btn-plain" data-export-page="cb"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅可转债 ETF）</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-12.40%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-14.45%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">12.94%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-17.77%</div></div></div></div>
 <div style="display:none"><svg id="sv-cb" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-cb"></div></div>
 <div class="card">
@@ -710,7 +808,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageReits">
       <div class="panel">
-<div class="sec analysis-section-head">一、绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，统计年初至今部门 SPV 项下 REITs 资产投资合计收益情况</span><button type="button" class="btn btn-plain" data-export-page="reits"><span>导出数据</span></button></div>
+<div class="sec analysis-section-head">一、绝对收益统计<button type="button" class="btn btn-plain" data-export-page="reits"><span>导出数据</span></button></div>
 <div class="card"><div class="hd"><h2>区间收益与风险指标（仅REITs 资产）</h2></div><div class="kpi"><div class="k"><div class="l">累计收益率</div><div class="v neg">-11.20%</div></div><div class="k"><div class="l">年化收益</div><div class="v neg">-13.07%</div></div><div class="k"><div class="l">年化波动</div><div class="v ">18.23%</div></div><div class="k"><div class="l">最大回撤</div><div class="v neg">-20.87%</div></div></div></div>
 <div style="display:none"><svg id="sv-reits" viewBox="0 0 1000 300"></svg><div class="tip" id="tp-reits"></div></div>
 <div class="card">
@@ -770,7 +868,7 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="position-page fa5 hidden" id="pageBond">
       <div class="panel">
-<div class="sec analysis-section-head">绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，直投债券 + 债券基金</span><button type="button" class="btn btn-plain" data-export-page="bond"><span>导出数据</span></button></div>
+<div class="sec analysis-section-head">绝对收益统计<button type="button" class="btn btn-plain" data-export-page="bond"><span>导出数据</span></button></div>
 <div class="card"><div class="tblwrap"><table>
   <thead><tr><th>分类</th><th class="n">期末市值（万元）</th><th class="n">区间绝对收益（万元）</th></tr></thead>
   <tbody>
@@ -1029,6 +1127,30 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 </div>
 
 <div class="toast-wrapper" id="toastWrapper"></div>
+
+<!-- 异步计算任务抽屉 -->
+<div class="task-mask" id="taskMask"></div>
+<aside class="task-drawer" id="taskDrawer" aria-hidden="true">
+  <div class="td-head">
+    <div>
+      <h3>计算任务</h3>
+      <p>选择时间区间提交后台计算，完成后点击「查看」，各分析页面即切换为该区间的指标与图表</p>
+    </div>
+    <button type="button" class="td-close" id="taskClose" title="关闭">×</button>
+  </div>
+  <div class="td-new">
+    <div class="td-new-title">新建区间计算任务</div>
+    <div class="td-range">
+      <label>开始日期<input type="date" id="taskStart" min="2026-01-01" max="2026-11-20" value="2026-03-02"></label>
+      <span>至</span>
+      <label>结束日期<input type="date" id="taskEnd" min="2026-01-01" max="2026-11-20" value="2026-09-30"></label>
+    </div>
+    <div class="td-err" id="taskErr"></div>
+    <button type="button" class="btn btn-query td-submit" id="taskSubmit"><span>提交计算</span></button>
+  </div>
+  <div class="td-list-head"><span>任务记录</span><span class="td-count" id="taskCount">共 0 个</span></div>
+  <div class="td-list" id="taskList"></div>
+</aside>
 
 <script>
 /* ============================================================
@@ -2230,7 +2352,7 @@ const PAGE_MAP={
 /* 权益类：两口径汇总数据1211(3).xlsx（原值单位元）；其余四类客户尚未提供两口径数据，先留「—」 */
 var OV2={
   classes:[
-    {page:'eq',label:'权益类',color:'#3F6FA8',tag:'2026-01-01 ~ 2026-11-20',data:{
+    {page:'eq',label:'权益类',color:'#3F6FA8',tag:'',data:{
       '全部':[256,-359629058.27,-243407337.26,6186488.81,-596849906.72,-247149678.96,-352484127.81,-599633806.77],
       '场内':[130,-81186683.16,-205310803.65,5300789.07,-281196697.74,-122551842.27,-167258742.74,-289810585.01],
       '场外':[126,-278442375.11,-38096533.61,885699.74,-315653208.98,-124597836.69,-185225385.07,-309823221.76]
@@ -3822,6 +3944,536 @@ if(typeof ResizeObserver === 'function'){
   });
 }
 
+/* =====================================================================
+   异步区间计算任务（演示）
+   - 右上角「任务列表」：选择时间区间 → 提交后台计算任务 → 进度推进 → 完成后「查看」
+   - 「查看」后全站按该任务区间展示：汇总页 / 权益类 / 黄金 / 可转债 / REITs / 债券
+   - 所有区间数据均由页面加载时快照的原始序列截取重算，可反复切换
+   ===================================================================== */
+(function(){
+  var DEFAULT_START='2026-01-01', DEFAULT_END='2026-11-20';
+  function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
+  function overwrite(t,s){
+    if(Array.isArray(s)){
+      t.length=0;
+      for(var i=0;i<s.length;i++){ var v=s[i]; t.push(v&&typeof v==='object'?deepClone(v):v); }
+      return t;
+    }
+    if(s&&typeof s==='object'){
+      Object.keys(t).forEach(function(k){ if(!(k in s)){ delete t[k]; } });
+      Object.keys(s).forEach(function(k){
+        var v=s[k];
+        if(v&&typeof v==='object'){
+          if(!t[k]||typeof t[k]!=='object'){ t[k]=Array.isArray(v)?[]:{}; }
+          overwrite(t[k],v);
+        }else{ t[k]=v; }
+      });
+      return t;
+    }
+    return s;
+  }
+
+  /* ---------- 页面加载完成时快照原始数据 ---------- */
+  var SNAP={
+    cal:D.CAL.slice(),
+    as:deepClone(D.AS),
+    bm:deepClone(D.BM),
+    aux:deepClone(D.AUX),
+    per:deepClone(D.PER),
+    cmp:deepClone(D.CMP),
+    kp:deepClone(D.KP),
+    kpOrig:(function(){
+      var o={};
+      ['kp-eq','kp-cm','kp-cb','kp-reits'].forEach(function(id){
+        var e=document.getElementById(id);
+        if(e&&e.dataset.original){ o[id]=e.dataset.original; }
+      });
+      return o;
+    })(),
+    mv:D.MV.slice(),
+    share:D.SHARE.slice(),
+    flow:D.FLOW.slice(),
+    data:deepClone(DATA),
+    month:deepClone(MONTH),
+    ov:OV2.classes.map(function(c){ return {tag:c.tag, data:c.data?deepClone(c.data):null}; }),
+    secs:Array.prototype.slice.call(document.querySelectorAll('.position-page.fa5 .sec-s')).map(function(el){
+      return {el:el, html:el.innerHTML};
+    }),
+    eqAmtHtml:(function(){ var e=document.getElementById('eqAbsAmt'); return e?e.outerHTML:null; })(),
+    bondRows:(function(){
+      var tb=document.querySelector('#pageBond table tbody');
+      if(!tb){ return null; }
+      return Array.prototype.slice.call(tb.rows).map(function(tr){ return tr.cloneNode(true); });
+    })()
+  };
+  var BASE_DAYS=SNAP.cal.length;
+
+  var CURRENT={start:DEFAULT_START, end:DEFAULT_END, days:BASE_DAYS, task:null};
+
+  /* ---------- 区间截取 & 指标计算 ---------- */
+  function rangeIdx(start,end){
+    var cal=SNAP.cal, i1=-1, i2=-1, i;
+    for(i=0;i<cal.length;i++){ if(cal[i]>=start){ i1=i; break; } }
+    for(i=cal.length-1;i>=0;i--){ if(cal[i]<=end){ i2=i; break; } }
+    if(i1<0||i2<0||i2<i1){ return null; }
+    return {i1:i1, i2:i2, days:i2-i1+1};
+  }
+  function countDays(start,end){ var r=rangeIdx(start,end); return r?r.days:0; }
+  function sub(arr,i1,i2){
+    var base=i1>0?arr[i1-1]:1, out=[];
+    for(var i=i1;i<=i2;i++){ out.push(arr[i]/base); }
+    return out;
+  }
+  function calcStats(nav){
+    var n=nav.length;
+    if(n<2){ return null; }
+    var i, cum=nav[n-1]-1, ann=Math.pow(1+cum,250/n)-1;
+    var rets=[];
+    for(i=1;i<n;i++){ rets.push(nav[i]/nav[i-1]-1); }
+    var m=0; rets.forEach(function(x){ m+=x; }); m/=rets.length;
+    var vv=0; rets.forEach(function(x){ vv+=(x-m)*(x-m); });
+    var vol=Math.sqrt(vv/rets.length*250);
+    var peak=nav[0], mdd=0;
+    for(i=0;i<n;i++){ if(nav[i]>peak){ peak=nav[i]; } var dd=nav[i]/peak-1; if(dd<mdd){ mdd=dd; } }
+    var up=rets.filter(function(x){ return x>=0; }).length/rets.length;
+    return {cum:cum, ann:ann, vol:vol, mdd:mdd, up:up,
+      shp: vol>1e-12 ? (ann-0.0095)/vol : 0,
+      cal: mdd<0 ? ann/Math.abs(mdd) : 0};
+  }
+  function pctS(v){ return (v*100).toFixed(2)+'%'; }
+  function sgnPctS(v){ return (v>=0?'+':'')+(v*100).toFixed(2)+'%'; }
+  function colSpan(v){
+    return '<span style="color:'+(v>=0?'#C0392B':'#1E7A45')+';font-weight:600">'+pctS(v)+'</span>';
+  }
+
+  /* ---------- 恢复原始（全区间基线） ---------- */
+  function restoreAll(){
+    D.CAL=SNAP.cal.slice();
+    D.CALN=D.CAL.length;
+    overwrite(D.AS,SNAP.as);
+    overwrite(D.BM,SNAP.bm);
+    overwrite(D.AUX,SNAP.aux);
+    overwrite(D.PER,SNAP.per);
+    overwrite(D.CMP,SNAP.cmp);
+    overwrite(D.KP,SNAP.kp);
+    for(var kid in SNAP.kpOrig){
+      var ke=document.getElementById(kid);
+      if(ke){ ke.dataset.original=SNAP.kpOrig[kid]; }
+    }
+    D.MV=SNAP.mv.slice();
+    D.SHARE=SNAP.share.slice();
+    D.FLOW=SNAP.flow.slice();
+    overwrite(DATA,SNAP.data);
+    overwrite(MONTH,SNAP.month);
+    OV2.classes.forEach(function(c,i){
+      c.tag=SNAP.ov[i].tag;
+      c.data=SNAP.ov[i].data?deepClone(SNAP.ov[i].data):null;
+    });
+    SNAP.secs.forEach(function(s){ s.el.innerHTML=s.html; });
+    if(SNAP.eqAmtHtml){
+      var e=document.getElementById('eqAbsAmt');
+      if(e){ e.outerHTML=SNAP.eqAmtHtml; }
+    }
+    if(SNAP.bondRows){
+      var tb=document.querySelector('#pageBond table tbody');
+      if(tb){
+        while(tb.rows.length){ tb.deleteRow(0); }
+        SNAP.bondRows.forEach(function(tr){ tb.appendChild(tr.cloneNode(true)); });
+      }
+    }
+    CLMIDX=null;
+  }
+
+  /* ---------- 按区间截取重算 ---------- */
+  function sliceAll(r){
+    var i1=r.i1, i2=r.i2, p, k, t;
+    D.CAL=SNAP.cal.slice(i1,i2+1);
+    D.CALN=D.CAL.length;
+    for(p in SNAP.as){ D.AS[p]=sub(SNAP.as[p],i1,i2); }
+    for(k in SNAP.bm){ D.BM[k]=sub(SNAP.bm[k],i1,i2); }
+    for(p in SNAP.aux){
+      D.AUX[p]={
+        mv:SNAP.aux[p].mv.slice(i1,i2+1),
+        sh:SNAP.aux[p].sh.slice(i1,i2+1),
+        fl:SNAP.aux[p].fl.slice(i1,i2+1)
+      };
+    }
+    D.MV=SNAP.mv.slice(i1,i2+1);
+    D.SHARE=SNAP.share.slice(i1,i2+1);
+    D.FLOW=SNAP.flow.slice(i1,i2+1);
+
+    /* 权益类：指标重算 + 金额按区间收益比例折算 */
+    var P=calcStats(D.AS.eq);
+    var origCum=SNAP.data.REAL.cum;
+    var kAmt=(origCum!==0)?(P.cum/origCum):1;
+    REAL.cum=P.cum; REAL.ann=P.ann; REAL.vol=P.vol; REAL.mdd=P.mdd; REAL.up=P.up;
+    REAL.shp=P.shp; REAL.cal=P.cal; REAL.amt=SNAP.data.REAL.amt*kAmt;
+
+    var n=D.CAL.length;
+    Object.keys(BENCH).forEach(function(bk){
+      var b=calcStats(D.BM[bk]); if(!b){ return; }
+      var cnt=0;
+      for(t=1;t<n;t++){
+        if(D.AS.eq[t]/D.AS.eq[t-1]>=D.BM[bk][t]/D.BM[bk][t-1]){ cnt++; }
+      }
+      var win=(cnt+1)/n;
+      var exc=REAL.cum-b.cum;
+      var o=BENCH[bk];
+      o.cum=b.cum; o.ann=b.ann; o.vol=b.vol; o.mdd=b.mdd; o.up=b.up; o.shp=b.shp; o.cal=b.cal;
+      o.exc=exc; o.win=win;
+      if(D.KP.eq&&D.KP.eq[bk]){
+        D.KP.eq[bk]={exc:sgnPctS(exc), pos:exc>=0, ir:(SNAP.kp.eq&&SNAP.kp.eq[bk])?SNAP.kp.eq[bk].ir:'—'};
+      }
+    });
+
+    /* 权益持仓明细：绝对收益按比例折算（与汇总口径保持一致） */
+    (D.PER.eq||[]).forEach(function(row){
+      if(typeof row.abs==='number'){ row.abs=row.abs*kAmt; }
+    });
+
+    /* 汇总页：权益类两口径金额按比例折算，只数不变 */
+    var eqCls=OV2.classes.filter(function(c){ return c.page==='eq'; })[0];
+    if(eqCls&&eqCls.data){
+      ['全部','场内','场外'].forEach(function(scope){
+        var arr=eqCls.data[scope];
+        for(var i=1;i<arr.length;i++){ arr[i]=arr[i]*kAmt; }
+      });
+    }
+
+    /* 短期交易 / 仓位调整 / 投资风格：笔数按区间交易日占比缩放，比例不变 */
+    var rr=n/BASE_DAYS;
+    function sc(v){ return Math.max(0,Math.round((v||0)*rr)); }
+    Object.keys(SHORT).forEach(function(w){
+      ['all','in','out'].forEach(function(scope){
+        var o=SHORT[w]&&SHORT[w][scope]; if(!o){ return; }
+        o.bn=sc(o.bn); o.sn=sc(o.sn); o.an=o.bn+o.sn;
+      });
+    });
+    Object.keys(TIM).forEach(function(w){
+      Object.keys(TIM[w]||{}).forEach(function(bk){
+        ['all','in','out'].forEach(function(scope){
+          var o=TIM[w][bk]&&TIM[w][bk][scope]; if(!o){ return; }
+          o.an=sc(o.an); o.cn=sc(o.cn); o.tn=o.an+o.cn;
+        });
+      });
+    });
+    Object.keys(STY).forEach(function(ma){
+      ['deptAll','deptIn','deptOut'].forEach(function(scope){
+        var o=STY[ma]&&STY[ma][scope]; if(!o){ return; }
+        o.l=sc(o.l); o.t=sc(o.t); o.r=sc(o.r); o.tot=o.l+o.t+o.r;
+      });
+    });
+
+    /* 权益逐月绝对收益（MONTH）：按区间覆盖月份重塑，首末月按交易日占比折算 */
+    var totM={}, inM={};
+    SNAP.cal.forEach(function(d){ var m=d.substr(0,7); totM[m]=(totM[m]||0)+1; });
+    for(t=i1;t<=i2;t++){ var mm=SNAP.cal[t].substr(0,7); inM[mm]=(inM[mm]||0)+1; }
+    var newMonth=[];
+    SNAP.month.forEach(function(row){
+      var m=row[0]; if(!inM[m]){ return; }
+      var f=inM[m]/totM[m];
+      var a=row[1]*f, b=row[2]*f;
+      newMonth.push([m, +a.toFixed(2), +b.toFixed(2), +(a+b).toFixed(2)]);
+    });
+    overwrite(MONTH,newMonth);
+
+    /* 黄金 / 可转债 / REITs：KPI 与主基准对照表按区间重算 */
+    ['cm','cb','reits'].forEach(function(pg){
+      var s=calcStats(D.AS[pg]); if(!s){ return; }
+      var nm=(typeof CLS!=='undefined'&&CLS[pg])?CLS[pg].nm:((D.NM&&D.NM[pg])||pg);
+      Object.keys(D.CMP[pg]||{}).forEach(function(bk){
+        var b=calcStats(D.BM[bk]); if(!b){ return; }
+        var exc=s.cum-b.cum;
+        var h='<table><tr><th>指标</th><th class="n">'+nm+'</th><th class="n">'+bk+'</th></tr>'+
+          '<tr><td>累计收益率</td><td class="n">'+colSpan(s.cum)+'</td><td class="n">'+colSpan(b.cum)+'</td></tr>'+
+          '<tr><td>年化收益</td><td class="n">'+colSpan(s.ann)+'</td><td class="n">'+colSpan(b.ann)+'</td></tr>'+
+          '<tr><td>年化波动</td><td class="n">'+pctS(s.vol)+'</td><td class="n">'+pctS(b.vol)+'</td></tr>'+
+          '<tr><td>最大回撤</td><td class="n">'+pctS(s.mdd)+'</td><td class="n">'+pctS(b.mdd)+'</td></tr>'+
+          '<tr><td>夏普比率</td><td class="n">'+s.shp.toFixed(2)+'</td><td class="n">'+b.shp.toFixed(2)+'</td></tr>'+
+          '<tr><td>上涨日占比</td><td class="n">'+(s.up*100).toFixed(1)+'%</td><td class="n">'+(b.up*100).toFixed(1)+'%</td></tr>'+
+          '</table>';
+        D.CMP[pg][bk]=h;
+        D.KP[pg][bk]={exc:sgnPctS(exc), pos:exc>=0, ir:(SNAP.kp[pg]&&SNAP.kp[pg][bk])?SNAP.kp[pg][bk].ir:'—'};
+      });
+      var box=document.getElementById('kp-'+pg);
+      if(box){
+        box.dataset.original=JSON.stringify([
+          ['累计收益率', pctS(s.cum)],
+          ['年化收益', pctS(s.ann)],
+          ['年化波动', pctS(s.vol)],
+          ['最大回撤', pctS(s.mdd)]
+        ]);
+      }
+    });
+  }
+
+  /* ---------- 静态文案：日期区间 / 交易日 / 金额 / 债券页 ---------- */
+  function updateStaticTexts(days){
+    var first=D.CAL[0], last=D.CAL[D.CAL.length-1];
+    SNAP.secs.forEach(function(s){
+      var html=s.html
+        .replace(/\d{4}-\d{2}-\d{2} ~ \d{4}-\d{2}-\d{2}/, first+' ~ '+last)
+        .replace(/· \d+ 个交易日 ·/, '· '+days+' 个交易日 ·')
+        .replace(/（区间 \d+ 个交易日）/, '（区间 '+days+' 个交易日）');
+      if(CURRENT.task){ html=html.replace(/统计年初至今/g,'统计区间内'); }
+      s.el.innerHTML=html;
+    });
+    var amtEl=document.getElementById('eqAbsAmt');
+    if(amtEl){
+      amtEl.textContent=REAL.amt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' 万元';
+      amtEl.style.color=REAL.amt>=0?'#C0392B':'#1E7A45';
+    }
+    /* 债券页：区间绝对收益按交易日占比折算（期末市值为截面值，不变） */
+    if(SNAP.bondRows){
+      var tb=document.querySelector('#pageBond table tbody');
+      if(tb){
+        var ratio=days/BASE_DAYS;
+        Array.prototype.forEach.call(tb.rows,function(tr,idx){
+          var orig=SNAP.bondRows[idx]; if(!orig||!orig.cells[2]){ return; }
+          var raw=(orig.cells[2].textContent||'').replace(/[,\s+]/g,'');
+          var v=parseFloat(raw); if(isNaN(v)){ return; }
+          v=v*ratio;
+          var td=tr.cells[2]; if(!td){ return; }
+          td.className='n '+(v>=0?'pos':'neg');
+          td.textContent=(v>=0?'+':'-')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+        });
+      }
+    }
+  }
+
+  /* ---------- 全站重绘 ---------- */
+  function refreshPages(){
+    try{ applyFilters(); }catch(e){ console.error('[task-range] eq', e); }
+    try{ monChart(); monTable(); renderPage('eq',1); }catch(e){ console.error('[task-range] eq charts', e); }
+    ['cm','cb','reits'].forEach(function(p){
+      try{ clInit(p); }catch(e){ console.error('[task-range] clInit '+p, e); }
+    });
+    try{ renderAssetOverview(); }catch(e){ console.error('[task-range] overview', e); }
+  }
+
+  function applyRange(start,end,task){
+    restoreAll();
+    var r=rangeIdx(start,end);
+    var days=r?r.days:BASE_DAYS;
+    if(r && !(r.i1===0 && r.i2===SNAP.cal.length-1)){
+      sliceAll(r);
+    }
+    CURRENT={start:start, end:end, days:days, task:task||null};
+    try{ updateStaticTexts(days); }catch(e){ console.error('[task-range] texts', e); }
+    refreshPages();
+    updateContextUI();
+  }
+
+  /* ---------- 任务状态 ---------- */
+  var TASKS=[];
+  var taskSeq=0;
+  var pumpTimer=null;
+  var activeTaskId=null;
+
+  function pad3(n){ return ('00'+n).slice(-3); }
+  function nowStr(){
+    var d=new Date();
+    function p(x){ return ('0'+x).slice(-2); }
+    return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  function stageOf(prog){
+    if(prog<25){ return '解析估值表与交易流水'; }
+    if(prog<55){ return '计算五类资产净值序列'; }
+    if(prog<82){ return '计算收益与风险指标'; }
+    return '汇总各页面展示数据';
+  }
+  function findTask(id){
+    for(var i=0;i<TASKS.length;i++){ if(TASKS[i].id===id){ return TASKS[i]; } }
+    return null;
+  }
+  function statusText(s){ return s==='done'?'已完成':(s==='running'?'计算中':'排队中'); }
+
+  function updateBadge(){
+    var b=document.getElementById('taskBadge'); if(!b){ return; }
+    var run=0, unread=0;
+    TASKS.forEach(function(t){
+      if(t.status==='queued'||t.status==='running'){ run++; }
+      else if(t.status==='done'&&!t.read){ unread++; }
+    });
+    var n=run+unread;
+    b.textContent=n;
+    b.className='task-badge'+(n>0?' show':'')+(run>0?' run':'');
+  }
+
+  function renderTaskList(){
+    var box=document.getElementById('taskList'); if(!box){ return; }
+    var cnt=document.getElementById('taskCount');
+    if(cnt){ cnt.textContent='共 '+TASKS.length+' 个'; }
+    if(!TASKS.length){
+      box.innerHTML='<div class="task-empty">暂无任务<br><span>在上方选择时间区间后点击「提交计算」</span></div>';
+      updateBadge(); return;
+    }
+    box.innerHTML=TASKS.map(function(t){
+      var isActive=(activeTaskId===t.id);
+      var h='<div class="task-item '+t.status+(isActive?' active':'')+'" data-id="'+t.id+'">'+
+        '<div class="ti-head"><span class="ti-id">#'+t.id+'</span>'+
+        '<span class="ti-st '+t.status+'"><i class="dot"></i>'+statusText(t.status)+'</span></div>'+
+        '<div class="ti-range">'+t.start+' ~ '+t.end+'<span class="ti-days">'+t.days+' 个交易日</span></div>';
+      if(t.status==='running'){
+        h+='<div class="ti-bar"><i style="width:'+t.progress.toFixed(0)+'%"></i></div>'+
+           '<div class="ti-stage">'+t.stage+' · '+Math.round(t.progress)+'%</div>';
+      }else if(t.status==='done'){
+        h+='<div class="ti-meta">提交 '+t.createdLabel+' · 计算耗时 '+t.duration+'s</div>';
+      }else{
+        h+='<div class="ti-meta">提交 '+t.createdLabel+' · 等待后台执行</div>';
+      }
+      h+='<div class="ti-acts">';
+      if(t.status==='done'){
+        h+='<button type="button" class="ti-btn primary" data-act="view" data-id="'+t.id+'"'+(isActive?' disabled':'')+'>'+(isActive?'查看中':'查看')+'</button>';
+      }
+      h+='<button type="button" class="ti-btn danger" data-act="del" data-id="'+t.id+'">'+(t.status==='done'?'删除':'取消')+'</button>';
+      h+='</div></div>';
+      return h;
+    }).join('');
+    updateBadge();
+  }
+
+  function updateProgressDom(t){
+    var item=document.querySelector('.task-item[data-id="'+t.id+'"]');
+    if(!item){ return; }
+    var bar=item.querySelector('.ti-bar i');
+    if(bar){ bar.style.width=t.progress.toFixed(0)+'%'; }
+    var st=item.querySelector('.ti-stage');
+    if(st){ st.textContent=t.stage+' · '+Math.round(t.progress)+'%'; }
+  }
+
+  function startPump(){
+    if(pumpTimer){ return; }
+    pumpTimer=setInterval(function(){
+      var run=null, i;
+      for(i=0;i<TASKS.length;i++){ if(TASKS[i].status==='running'){ run=TASKS[i]; break; } }
+      if(!run){
+        for(i=TASKS.length-1;i>=0;i--){ if(TASKS[i].status==='queued'){ run=TASKS[i]; break; } }
+        if(run){
+          run.status='running'; run.progress=0; run.stage=stageOf(0); run.startedAt=Date.now();
+          renderTaskList();
+        }
+      }
+      if(!run){ clearInterval(pumpTimer); pumpTimer=null; return; }
+      run.progress=Math.min(100, run.progress+3+Math.random()*7);
+      run.stage=stageOf(run.progress);
+      if(run.progress>=100){
+        run.status='done'; run.progress=100;
+        run.duration=Math.max(1.5,(Date.now()-run.startedAt)/1000).toFixed(1);
+        run.read=false;
+        renderTaskList();
+        if(typeof toast==='function'){ toast('任务 #'+run.id+' 计算完成，可点击「查看」按该区间展示'); }
+        return;
+      }
+      updateProgressDom(run);
+      updateBadge();
+    }, 220);
+  }
+
+  function submitTask(){
+    var sEl=document.getElementById('taskStart'), eEl=document.getElementById('taskEnd');
+    var errEl=document.getElementById('taskErr');
+    var start=sEl?sEl.value:'', end=eEl?eEl.value:'';
+    errEl.textContent='';
+    if(!start||!end){ errEl.textContent='请选择开始日期和结束日期'; return; }
+    if(start>end){ errEl.textContent='开始日期不能晚于结束日期'; return; }
+    if(start<DEFAULT_START||end>DEFAULT_END){ errEl.textContent='可选区间为 '+DEFAULT_START+' ~ '+DEFAULT_END; return; }
+    var days=countDays(start,end);
+    if(!days||days<10){ errEl.textContent='区间内交易日不足 10 天，请扩大时间范围'; return; }
+    var dup=null;
+    TASKS.forEach(function(t){ if(t.start===start&&t.end===end&&t.status==='done'){ dup=t; } });
+    if(dup){ viewTask(dup.id); return; }
+    taskSeq++;
+    var t={id:'T'+pad3(taskSeq), start:start, end:end, days:days, status:'queued',
+      progress:0, stage:'', createdLabel:nowStr(), duration:'', read:true};
+    TASKS.unshift(t);
+    renderTaskList();
+    if(typeof toast==='function'){ toast('任务 #'+t.id+' 已提交，正在后台计算'); }
+    startPump();
+  }
+
+  function viewTask(id){
+    var t=findTask(id); if(!t||t.status!=='done'){ return; }
+    activeTaskId=id;
+    t.read=true;
+    applyRange(t.start, t.end, t);
+    closeDrawer();
+    if(typeof toast==='function'){ toast('已切换到任务 #'+t.id+' 区间：'+t.start+' ~ '+t.end); }
+  }
+
+  function deleteTask(id){
+    var t=findTask(id); if(!t){ return; }
+    var wasActive=(activeTaskId===id);
+    TASKS=TASKS.filter(function(x){ return x.id!==id; });
+    if(wasActive){
+      activeTaskId=null;
+      applyRange(DEFAULT_START, DEFAULT_END, null);
+    }
+    renderTaskList();
+  }
+
+  function resetToDefault(){
+    activeTaskId=null;
+    applyRange(DEFAULT_START, DEFAULT_END, null);
+    if(typeof toast==='function'){ toast('已恢复默认区间：'+DEFAULT_START+' ~ '+DEFAULT_END); }
+  }
+
+  /* ---------- 上下文提示（顶栏胶囊 / 横幅） ---------- */
+  function updateContextUI(){
+    var pill=document.getElementById('rangePill');
+    var pillText=document.getElementById('rangePillText');
+    var bar=document.getElementById('taskBar');
+    var t=CURRENT.task;
+    if(t){
+      pill.classList.add('on');
+      pillText.textContent=t.id+' · '+t.start+' ~ '+t.end+' · '+CURRENT.days+' 个交易日';
+      bar.classList.remove('hidden');
+      document.getElementById('taskBarText').innerHTML='当前按任务 <b>#'+t.id+'</b> 的区间展示数据：<b>'+t.start+' ~ '+t.end+'</b>（'+CURRENT.days+' 个交易日）';
+    }else{
+      pill.classList.remove('on');
+      pillText.textContent=DEFAULT_START+' ~ '+DEFAULT_END+' · '+BASE_DAYS+' 个交易日';
+      bar.classList.add('hidden');
+    }
+    renderTaskList();
+  }
+
+  /* ---------- 抽屉开关 ---------- */
+  function openDrawer(){
+    document.getElementById('taskDrawer').classList.add('open');
+    document.getElementById('taskMask').classList.add('show');
+    document.getElementById('taskDrawer').setAttribute('aria-hidden','false');
+    var changed=false;
+    TASKS.forEach(function(t){ if(t.status==='done'&&!t.read){ t.read=true; changed=true; } });
+    if(changed){ renderTaskList(); }
+    updateBadge();
+  }
+  function closeDrawer(){
+    var d=document.getElementById('taskDrawer');
+    d.classList.remove('open');
+    d.setAttribute('aria-hidden','true');
+    document.getElementById('taskMask').classList.remove('show');
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  document.getElementById('taskEntry').addEventListener('click',openDrawer);
+  document.getElementById('rangePill').addEventListener('click',openDrawer);
+  document.getElementById('taskClose').addEventListener('click',closeDrawer);
+  document.getElementById('taskMask').addEventListener('click',closeDrawer);
+  document.getElementById('taskSubmit').addEventListener('click',submitTask);
+  document.getElementById('taskBarOpen').addEventListener('click',openDrawer);
+  document.getElementById('taskBarReset').addEventListener('click',resetToDefault);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ closeDrawer(); }
+  });
+  document.getElementById('taskList').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]'); if(!btn){ return; }
+    var act=btn.getAttribute('data-act'), id=btn.getAttribute('data-id');
+    if(act==='view'){ viewTask(id); }
+    else if(act==='del'){ deleteTask(id); }
+  });
+
+  renderTaskList();
+})();
 </script>
 <!--__FA5_JS_END__-->
 </body>
