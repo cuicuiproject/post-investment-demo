@@ -60,7 +60,6 @@ button{font-family:inherit}
 .header-right{display:flex;align-items:center;gap:12px}
 .demo-tag{font-size:12px;line-height:18px;padding:2px 8px;border-radius:10px;
   background:#fff7e6;border:1px solid #ffe7ba;color:#ad6800}
-.demo-tag.mask-tag{background:#eef4fb;border-color:#cfe0f2;color:#1f4e88}
 .btn{height:32px;padding:0 15px;border-radius:4px;font-size:14px;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;transition:.2s;border:1px solid transparent}
 .btn-plain{border-color:#a8c3e0;background:#eef4fb;color:#003b8e}
@@ -492,7 +491,6 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     </div>
     <div class="header-right">
       <span class="demo-tag" title="本页面为演示版本，页面内数据为示例数据，不代表真实业务数据">演示环境</span>
-      <span class="demo-tag mask-tag" title="页面内产品编号与名称已脱敏，金额与收益率按演示口径缩放">脱敏数据</span>
     </div>
   </header>
 
@@ -538,11 +536,11 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
 <div class="card"><div class="hd"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:1;min-width:0">短期交易 · 绝对收益<span id="short-note" style="font-size:12px;font-weight:400;color:#8A93A3;line-height:1.6;flex:1 1 auto;min-width:0"></span></h2><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;flex:none"><div class="fg"><span class="fl">观察窗口</span><div class="seg" id="seg-win"><button class="sg on" onclick="setF('win',5,this)">5日</button><button class="sg" onclick="setF('win',10,this)">10日</button><button class="sg" onclick="setF('win',20,this)">20日</button></div></div></div></div><div id="short-eq" style="margin-top:2px"></div></div>
 <div class="card"><div class="hd"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;flex:1;min-width:0">短期交易 · 相对收益<span id="tim-note" style="font-size:12px;font-weight:400;color:#8A93A3;line-height:1.6;flex:1 1 auto;min-width:0"></span></h2><div class="fg"><span class="fl">观察窗口</span><div class="seg" id="seg-win2"><button class="sg on" onclick="setF('win',5,this)">5日</button><button class="sg" onclick="setF('win',10,this)">10日</button><button class="sg" onclick="setF('win',20,this)">20日</button></div></div></div><div id="tim-eq"></div></div>
 <div class="sec">四、投资风格<span class="sec-s">趋势下降时建仓为左侧、上升时建仓为右侧</span></div>
-<div class="card"><div class="hd"><h2>风格偏好<span class="dm h" id="dm-sty">待补数据</span></h2><div class="fg"><span class="fl">趋势均线</span><div class="seg" id="seg-ma"><button class="sg" onclick="setF('ma',10,this)">MA10</button><button class="sg" onclick="setF('ma',20,this)">MA20</button><button class="sg on" onclick="setF('ma',30,this)">MA30</button><button class="sg" onclick="setF('ma',60,this)">MA60</button></div></div></div><div id="sty-tb"></div><div style="margin-top:10px;padding:9px 12px 10px;background:#F7F9FC;border-left:2px solid #D6DEEA;border-radius:0 6px 6px 0"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px"><div style="font-size:12px;font-weight:600;color:#33415C">口径与判定规则</div><button type="button" onclick="(function(b){var e=document.getElementById('sty-rule-body');var open=e.style.display!=='none';e.style.display=open?'none':'';b.textContent=open?'展开':'收起';})(this)" style="border:0.5px solid #D6DEEA;background:#fff;color:#5C6577;font-size:11px;line-height:1;padding:3px 9px;border-radius:4px;cursor:pointer">收起</button></div><div id="sty-rule-body" style="font-size:11.5px;color:#5C6577;line-height:1.9"><b>① 三个趋势状态</b>：取买入日所在趋势均线（MA10/20/30/60）的水平，与 10 个交易日前的水平比较，看的是<b>均线自身的涨跌幅</b><br>　　下跌超过 1.5%：均线下行 → 记「左侧」买入（趋势向下时建仓）；<br>　　在 −1.5% ~ +1.5% 之间：均线基本走平，处于筑底或横盘阶段、没有明确方向 → 记「无趋势」买入；<br>　　上涨超过 1.5%：均线上行 → 记「右侧」买入（趋势向上时建仓）。<br><b>② 结论判定</b>：按买入次数统计，左侧占比 &gt; 60% → 判为「左侧交易」；右侧占比 &gt; 60% → 判为「右侧交易」；两侧都未超过 60% → 判为「风格混合或偏好不稳定」。<br><b>③ 次数口径</b>：同一产品对同一只基金的连续买入合并计 1 次，只统计买入、不含卖出。<br><b>④ 净占比</b>＝右侧占比 − 左侧占比，只表示偏向（正数偏右侧），不参与结论判定。<br><b>⑤ 维度与口径</b>：部门维度下按「全部 / 场内（交易所内）/ 场外（基金申赎）」三种口径分别统计。</div></div></div>
+<div class="card"><div class="hd"><h2>风格偏好<span class="dm h" id="dm-sty">待补数据</span></h2><div class="fg"><span class="fl">趋势均线</span><div class="seg" id="seg-ma"><button class="sg" onclick="setF('ma',10,this)">MA10</button><button class="sg" onclick="setF('ma',20,this)">MA20</button><button class="sg on" onclick="setF('ma',30,this)">MA30</button><button class="sg" onclick="setF('ma',60,this)">MA60</button></div></div></div><div id="sty-tb"></div><div style="margin-top:10px;padding:9px 12px 10px;background:#F7F9FC;border-left:2px solid #D6DEEA;border-radius:0 6px 6px 0"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px"><div style="font-size:12px;font-weight:600;color:#33415C">口径与判定规则</div><button type="button" onclick="(function(b){var e=document.getElementById('sty-rule-body');e.hidden=!e.hidden;b.textContent=e.hidden?'展开':'收起';})(this)" style="border:0.5px solid #D6DEEA;background:#fff;color:#5C6577;font-size:11px;line-height:1;padding:3px 9px;border-radius:4px;cursor:pointer">展开</button></div><div id="sty-rule-body" hidden style="font-size:11.5px;color:#5C6577;line-height:1.9"><b>① 三个趋势状态</b>：取买入日所在趋势均线（MA10/20/30/60）的水平，与 10 个交易日前的水平比较，看的是<b>均线自身的涨跌幅</b><br>　　下跌超过 1.5%：均线下行 → 记「左侧」买入（趋势向下时建仓）；<br>　　在 −1.5% ~ +1.5% 之间：均线基本走平，处于筑底或横盘阶段、没有明确方向 → 记「无趋势」买入；<br>　　上涨超过 1.5%：均线上行 → 记「右侧」买入（趋势向上时建仓）。<br><b>② 结论判定</b>：按买入次数统计，左侧占比 &gt; 60% → 判为「左侧交易」；右侧占比 &gt; 60% → 判为「右侧交易」；两侧都未超过 60% → 判为「风格混合或偏好不稳定」。<br><b>③ 次数口径</b>：同一产品对同一只基金的连续买入合并计 1 次，只统计买入、不含卖出。<br><b>④ 净占比</b>＝右侧占比 − 左侧占比，只表示偏向（正数偏右侧），不参与结论判定。<br><b>⑤ 维度与口径</b>：部门维度下按「全部 / 场内（交易所内）/ 场外（基金申赎）」三种口径分别统计。</div></div></div>
 <div class="sec">五、持仓结构特征</div>
 <div class="card"><h2 style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">最新权益持仓结构特征<span class="dm h" id="dm-st">待补数据</span><span style="font-size:12.5px;font-weight:400;color:#8A93A3">数据口径：以 2026-11-20 最新估值表持仓为准，同一基金跨专户合并统计</span></h2><div id="st-eq"></div></div>
 <div class="sec" style="border-left-color:#8A93A3">附：持仓资产明细</div>
-<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索编号或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品编号</th><th>产品名称（脱敏）</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
+<div class="card"><div class="hd"><h2>持仓资产列表<span style="margin-left:10px;font-size:13px;font-weight:400;color:#8A93A3">绝对收益金额 <b style="color:#1E7A45;font-weight:700">-35,208.60 万元</b><span style="color:#B0B7C3">（含持仓、交易、分红收益）</span></span></h2><div class="stalk"><input class="q" id="q-eq" type="text" autocomplete="off" placeholder="搜索编号或产品类型，如 指数" oninput="onQ('eq')"><span class="cnt" id="ct-eq">共 256 只</span></div></div><div class="tblwrap" id="tw-eq"><table><thead><tr><th>产品编号</th><th>产品名称</th><th>产品类型</th><th class="n">绝对收益(万元)</th><th>持有区间</th></tr></thead><tbody id="tb-eq"></tbody></table></div><div class="pager" id="pg-eq"></div></div>
   
 </div>
     </div>
@@ -729,18 +727,12 @@ table.etf-table{width:100%;border-collapse:separate;border-spacing:0;min-width:1
     <div class="position-page fa5 hidden" id="pageBond">
       <div class="panel">
 <div class="sec analysis-section-head">绝对收益统计<span class="sec-s">2026-01-05 ~ 2026-11-20 · 213 个交易日 · 部门 SPV 合并口径，直投债券 + 债券基金</span><button type="button" class="btn btn-plain" data-export-page="bond"><span>导出数据</span></button></div>
-<div class="card"><div class="kpi">
-  <div class="k"><div class="l">期末市值（万元）</div><div class="v">48,600</div></div>
-  <div class="k"><div class="l">区间绝对收益（万元）</div><div class="v pos">+2,480</div></div>
-  <div class="k"><div class="l">区间收益率</div><div class="v pos">+5.37%</div></div>
-  <div class="k"><div class="l">年化收益率</div><div class="v pos">+6.35%</div></div>
-</div></div>
 <div class="card"><div class="tblwrap"><table>
-  <thead><tr><th>分类</th><th class="n">期末市值（万元）</th><th class="n">区间绝对收益（万元）</th><th class="n">区间收益率</th></tr></thead>
+  <thead><tr><th>分类</th><th class="n">期末市值（万元）</th><th class="n">区间绝对收益（万元）</th></tr></thead>
   <tbody>
-    <tr><td>直投债券</td><td class="n">32,400.00</td><td class="n pos">+1,130.00</td><td class="n pos">+3.61%</td></tr>
-    <tr><td>债券基金</td><td class="n">16,200.00</td><td class="n pos">+1,350.00</td><td class="n pos">+9.09%</td></tr>
-    <tr style="background:#F7F9FC;font-weight:700"><td>合计</td><td class="n">48,600.00</td><td class="n pos">+2,480.00</td><td class="n pos">+5.37%</td></tr>
+    <tr><td>直投债券</td><td class="n">32,400.00</td><td class="n pos">+1,130.00</td></tr>
+    <tr><td>债券基金</td><td class="n">16,200.00</td><td class="n pos">+1,350.00</td></tr>
+    <tr style="background:#F7F9FC;font-weight:700"><td>合计</td><td class="n">48,600.00</td><td class="n pos">+2,480.00</td></tr>
   </tbody>
 </table></div></div>
 </div>
@@ -1557,9 +1549,9 @@ function exportAnalysisData(page){
             }));
           });
         }else{
-          data.push(['产品代码','产品名称','产品类型','期初市值（万元）','期末市值（万元）']);
+          data.push(Array.from(document.getElementById('tb2-'+page).closest('table').tHead.rows[0].cells,function(cell){ return cell.textContent.trim(); }));
           holdings.forEach(function(row){
-            data.push([maskedProductText((row.c||'')+(row.sd||'')),maskedProductText(row.n),row.t,row.m0,row.m1]);
+            data.push(classHoldingCells(row));
           });
         }
         data.push([]);
@@ -3198,7 +3190,7 @@ function clList(p){
   if(st&&st.q){
     var q=st.q;
     arr=arr.filter(function(x){
-      return (x.c||'').toLowerCase().indexOf(q)>=0 || (x.n||'').toLowerCase().indexOf(q)>=0 || (x.t||'').toLowerCase().indexOf(q)>=0;
+      return classHoldingCells(x).slice(0,3).some(function(value){ return value.toLowerCase().includes(q); });
     });
   }
   return arr;
@@ -3212,8 +3204,9 @@ function clHold(p,pg){
   var tb=document.getElementById('tb2-'+p);
   if(tb){
     tb.innerHTML=part.length?part.map(function(x){
-      return '<tr><td class="cd">'+(x.c||'')+(x.sd||'')+'</td><td>'+(x.n||'')+'</td><td>'+(x.t||'—')+'</td>'
-        +'<td class="n">'+fm(x.m0||0)+'</td><td class="n">'+fm(x.m1||0)+'</td></tr>';
+      return '<tr>'+classHoldingCells(x).map(function(value,index){
+        return '<td'+(index===3?' class="n"':'')+'>'+esc(value)+'</td>';
+      }).join('')+'</tr>';
     }).join(''):'<tr><td colspan="5" class="empty">没有匹配「'+st.q+'」的资产</td></tr>';
   }
   var ct=document.getElementById('ct2-'+p);
@@ -3252,6 +3245,7 @@ function clRefresh(p){
   clSeg(p);
   clBml(p);
   clMonAbs(p);
+  alignClassMetrics(p);
 }
 
 function clInit(p){
@@ -3262,6 +3256,7 @@ function clInit(p){
   clBml(p);
   clMonAbs(p);
   clHold(p,1);
+  alignClassMetrics(p);
 }
 
 /* ==== 收益率 vs 持仓市值 / 总份额 / 净申赎（与权益页三图同构） ==== */
@@ -3533,7 +3528,118 @@ function clMonAbs(p){
   window.__mtShow=show;
 })();
 
-['cm','cb','reits'].forEach(function(p){ clInit(p); });
+function classHoldingCells(row){
+  return [maskedProductText((row.c||'')+(row.sd||'')),maskedProductText(row.n),row.t||'—',
+    Number.isFinite(row.abs)?(row.abs/10000).toFixed(2):'—',row.iv||'—'];
+}
+
+function addClassAnalysisSections(page){
+  const source=Array.from(document.querySelector('#pageEq .panel').children);
+  const panel=document.getElementById('bs-'+page).closest('.panel');
+  const startsWith=function(children,title){
+    return children.find(function(node){ return node.textContent.startsWith(title); });
+  };
+  const children=Array.from(panel.children);
+  const appendix=startsWith(children,'附：持仓资产明细');
+  const relative=startsWith(source,'二、相对收益分析');
+  startsWith(children,'二、相对收益分析').replaceWith(relative.cloneNode(true));
+  const benchmark=document.getElementById('bs-'+page);
+  const compare=document.getElementById('cmp-'+page);
+  const ctrl=document.createElement('div');
+  ctrl.className='fg';
+  ctrl.innerHTML='<span class="fl">评价主基准</span>';
+  ctrl.appendChild(benchmark);
+  compare.previousElementSibling.appendChild(ctrl);
+  const start=source.indexOf(startsWith(source,'三、短期交易判断'));
+  const end=source.indexOf(startsWith(source,'附：持仓资产明细'));
+  source.slice(start,end).forEach(function(node){
+    const copy=node.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(function(el){ el.id+='-'+page; });
+    copy.querySelectorAll('button[onclick]').forEach(function(button){
+      button.removeAttribute('onclick');
+      button.onclick=function(){
+        if(!button.parentNode.classList.contains('seg')){
+          const rule=document.getElementById('sty-rule-body-'+page);
+          rule.hidden=!rule.hidden;
+          button.textContent=rule.hidden?'展开':'收起';
+          return;
+        }
+        const groups=button.parentNode.id==='seg-ma-'+page ? [button.parentNode] :
+          ['seg-win','seg-win2'].map(function(id){ return document.getElementById(id+'-'+page); });
+        groups.forEach(function(group){
+          group.querySelectorAll('button').forEach(function(item){ item.classList.toggle('on',item.textContent===button.textContent); });
+        });
+        if(groups.length===2) setClassWindow(page,Number.parseInt(button.textContent,10));
+      };
+    });
+    panel.insertBefore(copy,appendix);
+  });
+  ['short-eq','tim-eq','sty-tb','st-eq'].forEach(function(id){
+    const box=document.getElementById(id+'-'+page);
+    const table=box.querySelector('table');
+    if(!table) return;
+    const columns=table.rows[0].cells.length;
+    while(table.rows.length>1) table.deleteRow(1);
+    const addRow=function(values){
+      const row=table.insertRow();
+      for(let i=0;i<columns;i++){ row.insertCell().textContent=values[i] ?? '—'; }
+    };
+    const scopes=['全部','场内','场外'];
+    if(id==='short-eq') scopes.forEach(function(scope){ addRow([scope]); });
+    if(id==='tim-eq') scopes.forEach(function(scope){
+      Array.from(benchmark.options).forEach(function(option){ addRow([scope,option.value]); });
+    });
+    if(id==='sty-tb') scopes.forEach(function(scope){ addRow(['部门维度',scope]); });
+    if(id==='st-eq'){
+      const items=(D.PER[page]||[]).filter(function(row){ return row.m1>0; });
+      const total=items.reduce(function(sum,row){ return sum+row.m1; },0);
+      addRow([{cm:'黄金',cb:'可转债',reits:'REITs'}[page],items.length,fmtMoney(total),total>0?'100.00%':'—']);
+      addRow(['合计',items.length,fmtMoney(total),total>0?'100.00%':'—']);
+      table.closest('.card').querySelector('h2').firstChild.textContent='最新'+CLS[page].nm+'持仓结构特征';
+    }
+  });
+  setClassWindow(page,5);
+  document.getElementById('dm-sty-'+page).classList.remove('h');
+  const table=document.getElementById('tb2-'+page).closest('table');
+  table.tHead.replaceWith(document.getElementById('tb-eq').closest('table').tHead.cloneNode(true));
+  const metrics=panel.querySelector('.kpi');
+  metrics.id='kp-'+page;
+  metrics.dataset.original=JSON.stringify(Array.from(metrics.children,function(card){
+    return [card.querySelector('.l').textContent,card.querySelector('.v').textContent];
+  }));
+}
+
+function setClassWindow(page,days){
+  ['short-note','tim-note'].forEach(function(id){
+    const note=document.getElementById(id).textContent.replace(/k=\d+/,'k='+days);
+    document.getElementById(id+'-'+page).textContent=note+' 暂无可用的逐笔交易分析数据。';
+  });
+}
+
+function alignClassMetrics(page){
+  const table=document.querySelector('#cmp-'+page+' table');
+  const box=document.getElementById('kp-'+page);
+  if(!table||!box) return;
+  const original=new Map(JSON.parse(box.dataset.original));
+  const available=new Map(Array.from(table.rows).slice(1).map(function(row){
+    return [row.cells[0].textContent,row.cells[1].textContent];
+  }));
+  kpi(box.id,Array.from(document.querySelectorAll('#kp-eq .l'),function(label){
+    const name=label.textContent;
+    const value=original.get(name)||available.get(name)||'—';
+    return [name,value,value.startsWith('-')?'neg':''];
+  }));
+  const main=D.KP[page][document.getElementById('bs-'+page).value];
+  [['超额收益',main&&main.exc],['区间胜率','—']].forEach(function(pair){
+    if(Array.from(table.rows).some(function(row){ return row.cells[0].textContent===pair[0]; })) return;
+    const row=table.insertRow();
+    row.insertCell().textContent=pair[0];
+    row.insertCell().textContent=pair[1]||'—';
+    row.cells[1].className='n';
+    row.insertCell().textContent='—';
+  });
+}
+['cm','cb','reits'].forEach(function(p){ addClassAnalysisSections(p); clInit(p); });
 if(typeof ResizeObserver === 'function'){
   var chartRedraw={
     'sv-eq':function(){ hideHover('eq'); drawEq(); },
