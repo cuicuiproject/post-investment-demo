@@ -2416,7 +2416,7 @@ function renderAssetOverview(){
 document.addEventListener('DOMContentLoaded',renderAssetOverview);
 
 function switchPage(page, updateHash){
-  const key=PAGE_MAP[page]? page : 'eq';
+  const key=PAGE_MAP[page]? page : 'overview';
   const conf=PAGE_MAP[key];
 
   document.querySelectorAll('.menu-item').forEach(function(i){
@@ -2435,7 +2435,7 @@ function switchPage(page, updateHash){
 function pageFromHash(){
   const h=location.hash;
   const hit=Object.keys(PAGE_MAP).filter(function(k){ return PAGE_MAP[k].hash===h; })[0];
-  return hit || 'eq';
+  return hit || 'overview';
 }
 
 document.querySelectorAll('.menu-item').forEach(function(item){
@@ -2463,8 +2463,8 @@ renderTaskTable();
 renderSpvTable();
 
 /* 路由（与真实系统一致的 hash 路径）。
-   演示用：每次打开或刷新页面，一律从「权益类资产分析」开始，并把地址栏 hash 同步过去。 */
-switchPage('eq', true);
+   演示用：每次打开或刷新页面，一律从「资产收益汇总」开始，并把地址栏 hash 同步过去。 */
+switchPage('overview', true);
 </script>
 <!--__FA5_JS_START__-->
 <script>
